@@ -41,7 +41,7 @@ export const AboutSection: React.FC = () => {
 
             <div className="pt-8">
               <p className="text-sm font-medium text-[#18181B]">{CHAIRMAN_INFO.name}</p>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#71717A] mt-1">{CHAIRMAN_INFO.title} &bull; Former Painter</p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#71717A] mt-1">{CHAIRMAN_INFO.title} &bull; {CHAIRMAN_INFO.company}</p>
             </div>
           </div>
 

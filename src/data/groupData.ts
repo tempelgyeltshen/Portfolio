@@ -267,11 +267,173 @@ export const KEY_DESTINATIONS: DestinationItem[] = [
 ];
 
 export const BHUTAN_20_DZONGKHAGS: DzongkhagItem[] = [
-  { id: 'thimphu', name: 'Thimphu', region: 'Western', capitalOrTown: 'Thimphu — Main Capital & Business Center', isVerifiedLocation: true, servicesAvailable: ['High Quality Group HQ', 'High Quality Travelers', 'Thangka Painting Gallery', 'Car Rental Fleet', 'Enterprise HQ', 'Hitokara Lounge', 'High Quality 24/7'], image: ASSETS.region_thimphu, description: 'Main capital district & central business hub housing government, group corporate headquarters, and commercial operations.' },
-  { id: 'paro', name: 'Paro', region: 'Western', capitalOrTown: 'Paro Town', isVerifiedLocation: true, servicesAvailable: ['High Quality Travelers Airport Service', 'Thangka Gallery', 'Chauffeur Transfers'], image: ASSETS.region_paro, description: 'Gateway to Bhutan, renowned for Taktsang Monastery, Paro Airport, and scenic valley landscapes.' },
-  { id: 'punakha', name: 'Punakha', region: 'Western', capitalOrTown: 'Punakha / Lobesa', isVerifiedLocation: true, servicesAvailable: ['High Quality Travelers Circuit', 'Thangka Exhibition (Lobesa)', 'Cultural Tours'], image: ASSETS.region_punakha, description: 'Historic ancient capital famous for Punakha Dzong and subtropical fertile river valleys.' },
-  { id: 'bumthang', name: 'Bumthang', region: 'Central', capitalOrTown: 'Jakar', isVerifiedLocation: true, servicesAvailable: ['High Quality Travelers Heritage Circuit', 'Thangka Art Center', 'Bespoke Overland Journeys', 'Lhodrak Karchu Monastery Tours'], image: ASSETS.region_bumthang, description: 'Spiritual heartland containing Bhutan\'s oldest sacred temples, including Jambay Lhakhang, Kurjey Lhakhang, and Lhodrak Karchu Monastery.' },
-  { id: 'gangtey', name: 'Gangtey (Phobjikha Valley)', region: 'Western', capitalOrTown: 'Gangtey / Phobjikha', isVerifiedLocation: true, servicesAvailable: ['Gangtey Tourism Circuit', 'Thangka Art Display', 'Trekking Routes'], image: ASSETS.region_gangtey, description: 'Home to Gangtey Monastery and Phobjikha glacial valley habitat for rare black-necked cranes.' }
+  // ── Western Region ──
+  {
+    id: 'thimphu', name: 'Thimphu', region: 'Western',
+    capitalOrTown: 'Thimphu — Main Capital & Business Center',
+    isVerifiedLocation: true,
+    servicesAvailable: ['High Quality Group HQ', 'High Quality Travelers', 'Thangka Painting Gallery', 'Car Rental Fleet', 'Enterprise HQ', 'Hitokara Lounge', 'High Quality 24/7'],
+    image: ASSETS.region_thimphu,
+    description: 'Main capital district & central business hub housing government, group corporate headquarters, and commercial operations.',
+  },
+  {
+    id: 'paro', name: 'Paro', region: 'Western',
+    capitalOrTown: 'Paro Town',
+    isVerifiedLocation: true,
+    servicesAvailable: ['High Quality Travelers Airport Service', 'Thangka Gallery', 'Chauffeur Transfers'],
+    image: ASSETS.region_paro,
+    description: 'Gateway to Bhutan, renowned for Taktsang Monastery (Tiger\'s Nest), Paro International Airport, and scenic valley landscapes.',
+  },
+  {
+    id: 'punakha', name: 'Punakha', region: 'Western',
+    capitalOrTown: 'Punakha / Lobesa',
+    isVerifiedLocation: true,
+    servicesAvailable: ['High Quality Travelers Circuit', 'Thangka Exhibition (Lobesa)', 'Cultural Tours'],
+    image: ASSETS.region_punakha,
+    description: 'Historic ancient capital famous for Punakha Dzong at the confluence of Pho Chhu and Mo Chhu rivers, subtropical fertile valleys, and ancient royal heritage.',
+  },
+  {
+    id: 'haa', name: 'Haa', region: 'Western',
+    capitalOrTown: 'Haa Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['High Quality Travelers Circuit', 'Chauffeur Transfers', 'Cultural Tours'],
+    image: ASSETS.region_haa,
+    description: 'One of Bhutan\'s most secluded western valleys, known for the sacred Lhakhang Karpo and Lhakhang Nagpo temples, traditional farming communities, and pristine alpine landscapes.',
+  },
+  {
+    id: 'samtse', name: 'Samtse', region: 'Western',
+    capitalOrTown: 'Samtse Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'Trading Distribution'],
+    image: ASSETS.region_samtse,
+    description: 'Southern border district known for its subtropical climate, agricultural production, and cross-border trade connections with India.',
+  },
+  {
+    id: 'gangtey', name: 'Gangtey (Phobjikha Valley)', region: 'Western',
+    capitalOrTown: 'Gangtey / Phobjikha',
+    isVerifiedLocation: true,
+    servicesAvailable: ['Gangtey Tourism Circuit', 'Thangka Art Display', 'Trekking Routes'],
+    image: ASSETS.region_gangtey,
+    description: 'Home to Gangtey Monastery and Phobjikha glacial valley — a conservation area and sanctuary for rare black-necked cranes.',
+  },
+
+  // ── Central Region ──
+  {
+    id: 'chukha', name: 'Chukha', region: 'Central',
+    capitalOrTown: 'Chukha / Phuntsholing',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'Trading Distribution', 'High Quality Travelers Gateway'],
+    image: ASSETS.region_chukha,
+    description: 'Gateway to southern Bhutan with Phuntsholing as the principal commercial town, hosting major industrial and trade operations.',
+  },
+  {
+    id: 'dagana', name: 'Dagana', region: 'Central',
+    capitalOrTown: 'Dagana Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'High Quality Travelers Circuit'],
+    image: ASSETS.region_dagana,
+    description: 'Central-southern district known for its historic Dagana Dzong, rich forests, and traditional agricultural communities.',
+  },
+  {
+    id: 'tsirang', name: 'Tsirang', region: 'Central',
+    capitalOrTown: 'Damphu',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'High Quality Travelers Circuit'],
+    image: ASSETS.region_tsirang,
+    description: 'Central district known for Damphu town, orange and cardamom production, and scenic subtropical forests.',
+  },
+  {
+    id: 'sarpang', name: 'Sarpang', region: 'Central',
+    capitalOrTown: 'Gelephu',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'Trading Distribution', 'High Quality Travelers Gateway'],
+    image: ASSETS.region_sarpang,
+    description: 'Southern-central district anchored by Gelephu, a major commercial hub and gateway along the India-Bhutan border.',
+  },
+  {
+    id: 'trongsa', name: 'Trongsa', region: 'Central',
+    capitalOrTown: 'Trongsa Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['High Quality Travelers Heritage Circuit', 'Cultural Tours'],
+    image: ASSETS.region_trongsa,
+    description: 'Strategically positioned at the center of Bhutan, home to the majestic Trongsa Dzong — the ancestral seat of the Wangchuck dynasty.',
+  },
+  {
+    id: 'bumthang', name: 'Bumthang', region: 'Central',
+    capitalOrTown: 'Jakar',
+    isVerifiedLocation: true,
+    servicesAvailable: ['High Quality Travelers Heritage Circuit', 'Thangka Art Center', 'Bespoke Overland Journeys', 'Lhodrak Karchu Monastery Tours'],
+    image: ASSETS.region_bumthang,
+    description: 'Spiritual heartland containing Bhutan\'s oldest sacred temples — Jambay Lhakhang, Kurjey Lhakhang, and Lhodrak Karchu Monastery.',
+  },
+  {
+    id: 'zhemgang', name: 'Zhemgang', region: 'Central',
+    capitalOrTown: 'Zhemgang Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'High Quality Travelers Circuit'],
+    image: ASSETS.region_zhemgang,
+    description: 'Remote central district known for pristine forests, rich biodiversity, traditional bamboo crafts, and the historic Zhemgang Dzong.',
+  },
+
+  // ── Eastern Region ──
+  {
+    id: 'mongar', name: 'Mongar', region: 'Eastern',
+    capitalOrTown: 'Mongar Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['High Quality Travelers Eastern Circuit', 'Regional Transportation'],
+    image: ASSETS.region_mongar,
+    description: 'Commercial hub of eastern Bhutan, known for Mongar Dzong, weaving traditions, and as a gateway to the eastern districts.',
+  },
+  {
+    id: 'trashigang', name: 'Trashigang', region: 'Eastern',
+    capitalOrTown: 'Trashigang Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['High Quality Travelers Eastern Circuit', 'Regional Transportation'],
+    image: ASSETS.region_trashigang,
+    description: 'Largest district in eastern Bhutan, home to Trashigang Dzong, the scenic Drangme Chhu river valley, and vibrant local markets.',
+  },
+  {
+    id: 'trashiyangtse', name: 'Trashiyangtse', region: 'Eastern',
+    capitalOrTown: 'Trashiyangtse Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'Cultural Tours'],
+    image: ASSETS.region_trashiyangtse,
+    description: 'Eastern district renowned for traditional wood carving, paper making, and the historic Trashiyangtse Dzong overlooking the Kholong Chhu.',
+  },
+  {
+    id: 'lhuentse', name: 'Lhuentse', region: 'Eastern',
+    capitalOrTown: 'Lhuentse Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'Cultural Tours'],
+    image: ASSETS.region_lhuentse,
+    description: 'Remote eastern district — the ancestral home of Bhutan\'s royal family, celebrated for exquisite kishuthara weaving and the cliffside Lhuentse Dzong.',
+  },
+  {
+    id: 'pemagatshel', name: 'Pemagatshel', region: 'Eastern',
+    capitalOrTown: 'Pemagatshel Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'High Quality Travelers Circuit'],
+    image: ASSETS.region_pemagatshel,
+    description: 'Eastern district known for the scenic Pemagatshel Dzong, traditional agriculture, and unspoiled natural landscapes.',
+  },
+  {
+    id: 'samdrup_jongkhar', name: 'Samdrup Jongkhar', region: 'Eastern',
+    capitalOrTown: 'Samdrup Jongkhar Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'Trading Distribution', 'High Quality Travelers Gateway'],
+    image: ASSETS.region_samdrup_jongkhar,
+    description: 'Southeastern border district and important trade gateway with India, anchored by Samdrup Jongkhar Town.',
+  },
+
+  // ── Southern Region ──
+  {
+    id: 'gasa', name: 'Gasa', region: 'Southern',
+    capitalOrTown: 'Gasa Town',
+    isVerifiedLocation: false,
+    servicesAvailable: ['Regional Transportation', 'Cultural Tours'],
+    image: ASSETS.region_gasa,
+    description: 'Northernmost district in the southern corridor, known for Gasa Dzong, hot springs (Tshachhu), and the pristine Jigme Dorji National Park.',
+  },
 ];
 
 export const CORPORATE_VALUES: CorporateValue[] = [

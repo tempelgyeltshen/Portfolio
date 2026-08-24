@@ -6,24 +6,24 @@ interface NavbarProps {
   onOpenContact: () => void;
 }
 
+const NAV_ITEMS = [
+  { id: 'hero', label: 'HOME' },
+  { id: 'about', label: 'ABOUT' },
+  { id: 'ventures', label: 'VENTURES' },
+  { id: 'experience', label: 'EXPERIENCE' },
+  { id: 'vision', label: 'VISION' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
-  const navItems = [
-    { id: 'hero', label: 'HOME' },
-    { id: 'about', label: 'ABOUT' },
-    { id: 'ventures', label: 'VENTURES' },
-    { id: 'experience', label: 'EXPERIENCE' },
-    { id: 'vision', label: 'VISION' },
-  ];
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 40);
       const scrollPosition = window.scrollY + 200;
-      for (const item of navItems) {
+      for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
         if (el) {
           const top = el.offsetTop;
@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         </a>
 
         <nav className="hidden md:flex items-center gap-8 lg:gap-10">
-          {navItems.map((item) => (
+          {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#09090b] border-b border-[#C5A059]/10 px-6 py-6">
           <div className="flex flex-col space-y-4">
-            {navItems.map((item) => (
+            {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollTo(item.id)}
