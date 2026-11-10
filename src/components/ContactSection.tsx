@@ -39,7 +39,7 @@ export const ContactModal: React.FC<{
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={onClose}>
       <div className="relative w-full max-w-xl bg-[#09090b] border border-[#27272a] p-8 sm:p-10 max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-        <button onClick={onClose} className="absolute top-6 right-6 text-[#71717A] hover:text-[#C5A059] transition-colors" aria-label="Close">
+        <button onClick={onClose} className="absolute top-6 right-6 text-[#A1A1AA] hover:text-[#C5A059] transition-colors" aria-label="Close">
           <X className="w-5 h-5" />
         </button>
 
@@ -48,28 +48,28 @@ export const ContactModal: React.FC<{
             <CheckCircle2 className="w-10 h-10 text-[#C5A059] mx-auto" />
             <div className="space-y-2">
               <h3 className="font-serif-luxury text-2xl text-[#FAF9F6]">Inquiry Received</h3>
-              <p className="text-sm text-[#A1A1AA] max-w-sm mx-auto">Thank you. We will review your message within 24 business hours.</p>
+              <p className="text-sm text-[#D4D4D8] max-w-sm mx-auto">Thank you. We will review your message within 24 business hours.</p>
             </div>
             <button onClick={handleReset} className="text-[11px] uppercase tracking-[0.2em] text-[#C5A059] hover:text-[#E8D4A2] transition-colors">Close</button>
           </div>
         ) : (
           <div>
             <h3 className="font-serif-luxury text-2xl text-[#FAF9F6] mb-1">Get in Touch</h3>
-            <p className="text-xs text-[#71717A] mb-8">For tourists, travelers, and business inquiries worldwide.</p>
+            <p className="text-xs sm:text-sm text-[#A1A1AA] mb-8">For tourists, travelers, and business inquiries worldwide.</p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1.5 block">Name *</label>
+                  <label className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1.5 block">Name *</label>
                   <input type="text" required value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full bg-transparent border border-[#27272a] focus:border-[#C5A059] px-3 py-2.5 text-sm text-[#FAF9F6] outline-none transition-colors" />
                 </div>
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1.5 block">Email *</label>
+                  <label className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1.5 block">Email *</label>
                   <input type="email" required value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full bg-transparent border border-[#27272a] focus:border-[#C5A059] px-3 py-2.5 text-sm text-[#FAF9F6] outline-none transition-colors" />
                 </div>
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1.5 block">Inquiry Type</label>
+                <label className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1.5 block">Inquiry Type</label>
                 <select value={formData.inquiryType} onChange={e => setFormData({...formData, inquiryType: e.target.value})} className="w-full bg-transparent border border-[#27272a] focus:border-[#C5A059] px-3 py-2.5 text-sm text-[#FAF9F6] outline-none transition-colors">
                   <option>Car Rental Inquiry</option>
                   <option>Tour Package / Travel</option>
@@ -78,7 +78,7 @@ export const ContactModal: React.FC<{
                 </select>
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1.5 block">Message *</label>
+                <label className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1.5 block">Message *</label>
                 <textarea required rows={4} value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} className="w-full bg-transparent border border-[#27272a] focus:border-[#C5A059] px-3 py-2.5 text-sm text-[#FAF9F6] outline-none transition-colors resize-none" />
               </div>
               <button type="submit" disabled={loading} className="w-full py-3 bg-[#C5A059] text-[#09090b] text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-[#E8D4A2] transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
@@ -114,21 +114,21 @@ export const ContactSection: React.FC<{ onOpenContactModal: () => void }> = ({ o
             <div className="flex items-start gap-3">
               <Mail className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1">Email</p>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">Email</p>
                 <a href={`mailto:${CHAIRMAN_INFO.email}`} className="text-sm text-[#D4D4D8] hover:text-[#C5A059] transition-colors">{CHAIRMAN_INFO.email}</a>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <Phone className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1">Phone</p>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">Phone</p>
                 <a href={`tel:${CHAIRMAN_INFO.phone}`} className="text-sm text-[#D4D4D8] hover:text-[#C5A059] transition-colors">{CHAIRMAN_INFO.phone}</a>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1">Location</p>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">Location</p>
                 <p className="text-sm text-[#D4D4D8]">Thimphu, Bhutan</p>
               </div>
             </div>

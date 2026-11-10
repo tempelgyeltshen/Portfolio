@@ -19,7 +19,7 @@ export const FooterSimple: React.FC = () => {
   ];
 
   return (
-    <footer className="relative bg-[#050507] text-[#71717A] overflow-hidden">
+    <footer className="relative bg-[#050507] text-[#A1A1AA] overflow-hidden">
       <BhutaneseTextileBackground variant="dark" opacity={0.06} />
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
@@ -29,21 +29,21 @@ export const FooterSimple: React.FC = () => {
 
           {/* Left: Brand */}
           <div className="md:col-span-4 space-y-6">
-            <BrandMonogram size={64} />
-            <p className="text-xs text-[#52525B] leading-relaxed max-w-xs">
+            <BrandMonogram stacked />
+            <p className="text-xs text-[#A1A1AA] leading-relaxed max-w-xs">
               A diversified Bhutanese business group across tourism, transportation, traditional arts, food, and entertainment.
             </p>
           </div>
 
           {/* Center: Navigation */}
           <div className="md:col-span-4 space-y-6">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#52525B] font-medium">Navigation</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#A1A1AA] font-medium">Navigation</p>
             <nav className="grid grid-cols-2 gap-3">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollTo(item.id)}
-                  className="text-xs text-[#71717A] hover:text-[#C5A059] transition-colors text-left"
+                  className="text-xs sm:text-[13px] text-[#A1A1AA] hover:text-[#C5A059] transition-colors text-left"
                 >
                   {item.label}
                 </button>
@@ -53,19 +53,19 @@ export const FooterSimple: React.FC = () => {
 
           {/* Right: Contact */}
           <div className="md:col-span-4 space-y-6">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#52525B] font-medium">Contact</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-[#A1A1AA] font-medium">Contact</p>
             <div className="space-y-4">
               <div className="flex items-start gap-2.5">
                 <Mail className="w-3.5 h-3.5 text-[#C5A059] mt-0.5 shrink-0" />
-                <a href={`mailto:${CHAIRMAN_INFO.email}`} className="text-xs text-[#71717A] hover:text-[#C5A059] transition-colors">{CHAIRMAN_INFO.email}</a>
+                <a href={`mailto:${CHAIRMAN_INFO.email}`} className="text-xs sm:text-[13px] text-[#A1A1AA] hover:text-[#C5A059] transition-colors">{CHAIRMAN_INFO.email}</a>
               </div>
               <div className="flex items-start gap-2.5">
                 <Phone className="w-3.5 h-3.5 text-[#C5A059] mt-0.5 shrink-0" />
-                <a href={`tel:${CHAIRMAN_INFO.phone}`} className="text-xs text-[#71717A] hover:text-[#C5A059] transition-colors">{CHAIRMAN_INFO.phone}</a>
+                <a href={`tel:${CHAIRMAN_INFO.phone}`} className="text-xs sm:text-[13px] text-[#A1A1AA] hover:text-[#C5A059] transition-colors">{CHAIRMAN_INFO.phone}</a>
               </div>
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-3.5 h-3.5 text-[#C5A059] mt-0.5 shrink-0" />
-                <span className="text-xs text-[#71717A]">Thimphu, Bhutan</span>
+                <span className="text-xs sm:text-[13px] text-[#A1A1AA]">Thimphu, Bhutan</span>
               </div>
             </div>
           </div>
@@ -74,11 +74,11 @@ export const FooterSimple: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="py-6 border-t border-[#27272a]/60 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#3f3f46]">
-            &copy; {new Date().getFullYear()} Pema&apos;s High Quality Group Pvt Ltd. All rights reserved.
+          <p className="text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+            &copy; {new Date().getFullYear()} <span className="whitespace-nowrap">Pema&apos;s High Quality Pvt Ltd.</span> All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <span className="text-[10px] uppercase tracking-[0.15em] text-[#3f3f46]">Thimphu, Bhutan</span>
+            <span className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA]">Thimphu, Bhutan</span>
           </div>
         </div>
 

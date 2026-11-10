@@ -41,22 +41,23 @@ export const BhutaneseTextileBackground: React.FC<{
   );
 };
 
-export const BrandMonogram: React.FC<{ className?: string; size?: number }> = ({
+export const BrandMonogram: React.FC<{ className?: string; stacked?: boolean }> = ({
   className = '',
-  size = 48,
+  stacked = false,
 }) => (
-  <div className={`flex items-center gap-3 ${className}`}>
+  <div
+    className={`flex ${stacked
+      ? 'flex-col items-start gap-1.5'
+      : 'flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3 md:flex-col md:items-start md:gap-1.5 lg:flex-row lg:items-center lg:gap-2.5 xl:gap-3'} ${className}`}
+  >
     <img
       src="/assets/Logo.png"
-      alt="Pema's High Quality Group"
-      className="transition-transform duration-300"
-      style={{ width: size, height: size, objectFit: 'contain' }}
+      alt=""
+      className={`${stacked ? 'h-11 sm:h-12' : 'h-11 sm:h-12 md:h-12 lg:h-11 xl:h-12'} w-auto shrink-0 object-contain transition-transform duration-300`}
     />
-    <div className="flex flex-col">
-      <div className="flex items-baseline">
-        <span className="text-xs tracking-[0.15em] font-normal text-gray-500 lowercase">pema's</span>
-        <span className="font-display-luxury text-xl sm:text-2xl tracking-[0.18em] font-semibold text-[#E8D4A2] ml-1">HQG</span>
-      </div>
-    </div>
+    <span className="whitespace-nowrap font-display-luxury text-[10.5px] font-semibold tracking-[0.06em] text-[#E8D4A2] sm:text-[11px] md:text-[10.5px] lg:text-[11.5px] xl:text-[14px]">
+      <span className="font-normal lowercase tracking-[0.08em] text-[#D4D4D8]">pema&apos;s </span>
+      High Quality Pvt Ltd
+    </span>
   </div>
 );

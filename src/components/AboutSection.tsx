@@ -13,7 +13,7 @@ export const AboutSection: React.FC = () => {
           {/* Left: Header */}
           <div className="lg:col-span-5 space-y-8">
             <div className="flex items-center gap-3">
-              <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#8A7347]">ABOUT</span>
+              <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#6E5A34]">ABOUT</span>
               <span className="h-px w-12 bg-[#8A7347]/40" />
             </div>
 
@@ -22,8 +22,8 @@ export const AboutSection: React.FC = () => {
             </h2>
 
             <div className="pt-6 border-t border-[#E4E4E7] max-w-sm">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#71717A] mb-3">Core Focus</p>
-              <p className="text-sm text-[#52525B] leading-relaxed">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mb-3">Core Focus</p>
+              <p className="text-sm text-[#3F3F46] leading-relaxed">
                 Tourism and transportation, traditional Bhutanese arts, enterprise development, food and hospitality, commercial trading, and entertainment.
               </p>
             </div>
@@ -41,7 +41,7 @@ export const AboutSection: React.FC = () => {
 
             <div className="pt-8">
               <p className="text-sm font-medium text-[#18181B]">{CHAIRMAN_INFO.name}</p>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#71717A] mt-1">{CHAIRMAN_INFO.title} &bull; {CHAIRMAN_INFO.company}</p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mt-1">{CHAIRMAN_INFO.title} &bull; <span className="whitespace-nowrap">{CHAIRMAN_INFO.company}</span></p>
             </div>
           </div>
 
@@ -52,17 +52,17 @@ export const AboutSection: React.FC = () => {
           <div>
             <span className="font-serif-luxury text-3xl font-light text-[#8A7347]">01</span>
             <h3 className="font-serif-luxury text-xl font-medium text-[#18181B] mt-4 mb-3">National Self-Reliance</h3>
-            <p className="text-sm text-[#52525B] leading-relaxed">Developing enterprises that retain capital within Bhutan.</p>
+            <p className="text-sm text-[#3F3F46] leading-relaxed">Developing enterprises that retain capital within Bhutan.</p>
           </div>
           <div>
             <span className="font-serif-luxury text-3xl font-light text-[#8A7347]">02</span>
             <h3 className="font-serif-luxury text-xl font-medium text-[#18181B] mt-4 mb-3">Gross National Happiness</h3>
-            <p className="text-sm text-[#52525B] leading-relaxed">Commercial success and ecological balance, mutually reinforcing.</p>
+            <p className="text-sm text-[#3F3F46] leading-relaxed">Commercial success and ecological balance, mutually reinforcing.</p>
           </div>
           <div>
             <span className="font-serif-luxury text-3xl font-light text-[#8A7347]">03</span>
             <h3 className="font-serif-luxury text-xl font-medium text-[#18181B] mt-4 mb-3">Global Integration</h3>
-            <p className="text-sm text-[#52525B] leading-relaxed">Bridging international markets with Bhutan&apos;s heritage.</p>
+            <p className="text-sm text-[#3F3F46] leading-relaxed">Bridging international markets with Bhutan&apos;s heritage.</p>
           </div>
         </div>
       </div>

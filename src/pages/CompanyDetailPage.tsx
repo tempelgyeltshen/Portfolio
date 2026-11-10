@@ -75,9 +75,9 @@ export const CompanyDetailPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 text-[#A1A1AA] hover:text-[#C5A059] transition-colors">
             <ArrowLeft className="w-4 h-4" />
-            <BrandMonogram size={52} />
+            <BrandMonogram />
           </Link>
-          <span className="text-[10px] font-mono tracking-widest text-[#52525B]">{company.number}</span>
+          <span className="text-[11px] font-mono tracking-widest text-[#A1A1AA]">{company.number}</span>
         </div>
       </nav>
 
@@ -90,9 +90,9 @@ export const CompanyDetailPage: React.FC = () => {
             <div className="max-w-7xl mx-auto">
               <p className="text-[11px] uppercase tracking-[0.3em] text-[#C5A059] mb-3">{company.industry}</p>
               <h1 className="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-normal mb-3">{company.name}</h1>
-              <p className="text-lg italic text-white/70 font-serif-luxury">{company.subtitle}</p>
+              <p className="text-lg italic text-white/90 font-serif-luxury">{company.subtitle}</p>
               {COMPANY_ROLES[company.id] && (
-                <p className="text-xs text-[#71717A] mt-3 uppercase tracking-[0.2em]">{COMPANY_ROLES[company.id]}</p>
+                <p className="text-xs text-[#A1A1AA] mt-3 uppercase tracking-[0.2em]">{COMPANY_ROLES[company.id]}</p>
               )}
             </div>
           </div>
@@ -103,21 +103,21 @@ export const CompanyDetailPage: React.FC = () => {
       {isCarRental && (
         <div className="border-y border-[#27272a] py-16">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-[#71717A] mb-8 text-center">Fleet at a Glance</p>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-[#A1A1AA] mb-8 text-center">Fleet at a Glance</p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
               {CAR_RENTAL_FLEET.stats.map((stat, idx) => {
                 const Icon = stat.icon;
                 return (
                   <div key={idx} className="text-center">
                     <Icon className="w-5 h-5 text-[#C5A059] mx-auto mb-3" />
-                    <p className="font-serif-luxury text-3xl text-[#E8D4A2] font-light">{stat.number}</p>
-                    <p className="text-xs text-[#A1A1AA] mt-1">{stat.label}</p>
-                    <p className="text-[10px] text-[#52525B] mt-0.5">{stat.detail}</p>
+                    <p className="font-serif-luxury text-4xl sm:text-5xl text-[#E8D4A2] font-semibold leading-none tracking-tight">{stat.number}</p>
+                    <p className="text-sm text-[#D4D4D8] mt-1.5">{stat.label}</p>
+                    <p className="text-xs text-[#A1A1AA] mt-1">{stat.detail}</p>
                   </div>
                 );
               })}
             </div>
-            <p className="text-center text-[10px] text-[#52525B] mt-8 uppercase tracking-[0.2em]">17+ SUVs &nbsp;|&nbsp; 7 Hi-Roof Buses &nbsp;|&nbsp; 8-9 Seaters &nbsp;|&nbsp; More Available</p>
+            <p className="text-center text-[11px] text-[#A1A1AA] mt-8 uppercase tracking-[0.2em]">17+ SUVs &nbsp;|&nbsp; 7 Hi-Roof Buses &nbsp;|&nbsp; 8-9 Seaters &nbsp;|&nbsp; More Available</p>
           </div>
         </div>
       )}
@@ -130,7 +130,7 @@ export const CompanyDetailPage: React.FC = () => {
             <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">ABOUT</span>
             <span className="h-px w-12 bg-[#C5A059]/40" />
           </div>
-          <div className="text-base text-[#A1A1AA] leading-relaxed max-w-3xl space-y-4 font-light">
+          <div className="text-base sm:text-lg text-[#D4D4D8] leading-relaxed max-w-3xl space-y-4 font-light">
             {company.fullStory.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}
           </div>
         </div>
@@ -147,10 +147,10 @@ export const CompanyDetailPage: React.FC = () => {
                 <div key={idx} className="bg-[#09090b] p-8">
                   <p className="text-[10px] uppercase tracking-[0.25em] text-[#C5A059] mb-3">{fleet.category}</p>
                   <p className="font-serif-luxury text-2xl text-[#FAF9F6] font-light mb-3">{fleet.count}</p>
-                  <p className="text-sm text-[#71717A] leading-relaxed mb-4">{fleet.description}</p>
+                  <p className="text-sm text-[#A1A1AA] leading-relaxed mb-4">{fleet.description}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {fleet.vehicles.map((v, i) => (
-                      <span key={i} className="text-[10px] border border-[#27272a] px-2 py-0.5 text-[#52525B]">{v}</span>
+                      <span key={i} className="text-[11px] border border-[#27272a] px-2 py-0.5 text-[#A1A1AA]">{v}</span>
                     ))}
                   </div>
                 </div>
@@ -170,7 +170,7 @@ export const CompanyDetailPage: React.FC = () => {
               {CAR_RENTAL_FLEET.services.map((s, idx) => (
                 <div key={idx} className="bg-[#09090b] p-8">
                   <h3 className="font-serif-luxury text-lg text-[#FAF9F6] mb-2">{s.title}</h3>
-                  <p className="text-sm text-[#71717A] leading-relaxed font-light">{s.description}</p>
+                  <p className="text-sm text-[#A1A1AA] leading-relaxed font-light">{s.description}</p>
                 </div>
               ))}
             </div>
@@ -204,7 +204,7 @@ export const CompanyDetailPage: React.FC = () => {
             {company.highlights.map((h, i) => (
               <div key={i} className="flex items-start gap-3 py-4 border-b border-[#27272a]">
                 <span className="w-1 h-1 bg-[#C5A059] rounded-full shrink-0 mt-2" />
-                <span className="text-sm text-[#A1A1AA] font-light">{h}</span>
+                <span className="text-sm text-[#D4D4D8] font-light">{h}</span>
               </div>
             ))}
           </div>
@@ -221,7 +221,7 @@ export const CompanyDetailPage: React.FC = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1">Location</p>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">Location</p>
                   <p className="text-sm text-[#D4D4D8]">{company.location}</p>
                 </div>
               </div>
@@ -230,7 +230,7 @@ export const CompanyDetailPage: React.FC = () => {
               <div className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1">Email</p>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">Email</p>
                   <a href={`mailto:${company.contactEmail}`} className="text-sm text-[#D4D4D8] hover:text-[#C5A059] transition-colors">{company.contactEmail}</a>
                 </div>
               </div>
@@ -238,7 +238,7 @@ export const CompanyDetailPage: React.FC = () => {
             <div className="flex items-start gap-3">
               <Phone className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mb-1">Phone</p>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">Phone</p>
                 <a href="tel:+97517377777" className="text-sm text-[#D4D4D8] hover:text-[#C5A059] transition-colors">+975 17377777</a>
               </div>
             </div>
@@ -247,14 +247,14 @@ export const CompanyDetailPage: React.FC = () => {
       </div>
 
       {/* Footer */}
-      <footer className="relative bg-[#050507] text-[#71717A] overflow-hidden">
+      <footer className="relative bg-[#050507] text-[#A1A1AA] overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <BrandMonogram size={56} />
+            <BrandMonogram />
             <div className="flex items-center gap-6">
-              <Link to="/" className="text-xs text-[#71717A] hover:text-[#C5A059] transition-colors">Home</Link>
+              <Link to="/" className="text-xs text-[#A1A1AA] hover:text-[#C5A059] transition-colors">Home</Link>
               <span className="text-[#27272a]">|</span>
-              <span className="text-[10px] uppercase tracking-[0.15em] text-[#3f3f46]">&copy; {new Date().getFullYear()} Pema&apos;s High Quality Group Pvt Ltd</span>
+              <span className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA]">&copy; {new Date().getFullYear()} <span className="whitespace-nowrap">Pema&apos;s High Quality Pvt Ltd</span></span>
             </div>
           </div>
         </div>

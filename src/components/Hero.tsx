@@ -22,14 +22,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVentures, onExploreAbout })
             </div>
 
             <div className="space-y-2">
-              <p className="text-sm tracking-[0.15em] text-gray-500 lowercase">pema&apos;s</p>
-              <h1 className="font-serif-luxury text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal leading-[1.05] tracking-tight text-[#FAF9F6]">
-                High Quality<br />Group
+              <h1 className="font-serif-luxury text-[clamp(17px,5.6vw,22px)] sm:text-[40px] md:text-[48px] lg:text-[34px] xl:text-[42px] font-normal leading-[1.1] tracking-tight text-[#FAF9F6] whitespace-nowrap">
+                <span className="text-[#C5A059] italic lowercase">pema&apos;s </span>High Quality Pvt Ltd
               </h1>
-              <p className="font-serif-luxury text-2xl sm:text-3xl text-[#C5A059] font-light italic mt-2">Pvt Ltd</p>
             </div>
 
-            <p className="text-base sm:text-lg text-[#A1A1AA] max-w-lg leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-[#D4D4D8] max-w-lg leading-relaxed font-light">
               Building sustainable businesses across Bhutan. Creating long-term value through tourism, transportation, traditional arts, and commercial ventures.
             </p>
 
@@ -42,18 +40,18 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVentures, onExploreAbout })
               </button>
               <button
                 onClick={onExploreAbout}
-                className="text-[11px] uppercase tracking-[0.22em] text-[#A1A1AA] hover:text-white transition-colors"
+                className="text-[11px] uppercase tracking-[0.22em] text-[#D4D4D8] hover:text-white transition-colors"
               >
                 My Story
               </button>
             </div>
 
             {/* Stats */}
-            <div className="pt-10 border-t border-[#27272a] grid grid-cols-2 sm:grid-cols-4 gap-8">
-              {[{ label: 'Companies', value: '7+' }, { label: 'Years', value: '20+' }, { label: 'Sectors', value: '5' }, { label: 'Districts', value: '20' }].map((stat, idx) => (
+            <div className="pt-10 border-t border-[#27272a] grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-8">
+              {[{ label: 'Companies', value: '8+' }, { label: 'Years', value: '20+' }, { label: 'Sectors', value: '6' }, { label: 'Districts', value: '20' }].map((stat, idx) => (
                 <div key={idx}>
-                  <p className="font-serif-luxury text-3xl sm:text-4xl text-[#E8D4A2] font-light">{stat.value}</p>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mt-1">{stat.label}</p>
+                  <p className="font-serif-luxury text-4xl sm:text-5xl text-[#E8D4A2] font-semibold leading-none tracking-tight">{stat.value}</p>
+                  <p className="text-xs sm:text-[13px] uppercase tracking-[0.16em] text-[#A1A1AA] mt-2">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -69,7 +67,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVentures, onExploreAbout })
                 className="w-full h-auto object-contain"
                 loading="eager"
               />
-              <div className="mt-4 sm:mt-6 flex items-center justify-between text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#71717A]">
+              <div className="mt-4 sm:mt-6 flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#A1A1AA]">
                 <span className="text-[#C5A059]">{CHAIRMAN_INFO.name}</span>
                 <span>Thimphu, Bhutan</span>
               </div>

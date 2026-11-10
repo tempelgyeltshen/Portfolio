@@ -4,7 +4,7 @@ import { BhutaneseTextileBackground } from './BhutaneseMotifs';
 
 const CEO_VISION = {
   saying: "Remember, it's not about where you start; it's about where you're headed and the impact you make along the way.",
-  opening: "My vision is simple: to build High Quality Group into one of Bhutan's most successful and influential business groups. I want every district in this Kingdom to know our name — not because we forced our way in, but because we delivered quality, created jobs, and built trust wherever we went.",
+  opening: "My vision is simple: to build Pema's High Quality Pvt Ltd into one of Bhutan's most successful and influential business groups. I want every district in this Kingdom to know our name — not because we forced our way in, but because we delivered quality, created jobs, and built trust wherever we went.",
   pillars: [
     {
       number: '01',
@@ -44,7 +44,7 @@ export const PhilosophySection: React.FC = () => {
           </p>
           <div className="mt-6 flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-[#C5A059]/40" />
-            <p className="text-xs text-[#71717A] uppercase tracking-[0.2em]">{CHAIRMAN_INFO.name}</p>
+            <p className="text-xs text-[#A1A1AA] uppercase tracking-[0.2em]">{CHAIRMAN_INFO.name}</p>
             <span className="h-px w-8 bg-[#C5A059]/40" />
           </div>
         </div>
@@ -62,7 +62,7 @@ export const PhilosophySection: React.FC = () => {
           </div>
 
           <div className="lg:col-span-7 lg:pt-4">
-            <p className="text-lg text-[#A1A1AA] leading-relaxed font-light">
+            <p className="text-lg text-[#D4D4D8] leading-relaxed font-light">
               {CEO_VISION.opening}
             </p>
           </div>
@@ -74,26 +74,26 @@ export const PhilosophySection: React.FC = () => {
             <div key={pillar.number} className="bg-[#09090b] p-10">
               <span className="font-serif-luxury text-3xl font-light text-[#C5A059]">{pillar.number}</span>
               <h3 className="font-serif-luxury text-xl font-medium text-[#FAF9F6] mt-4 mb-4">{pillar.title}</h3>
-              <p className="text-sm text-[#A1A1AA] leading-relaxed font-light">{pillar.description}</p>
+              <p className="text-sm text-[#D4D4D8] leading-relaxed font-light">{pillar.description}</p>
             </div>
           ))}
         </div>
 
         {/* Closing Statement */}
         <div className="mt-20 pt-16 border-t border-[#27272a]">
-          <p className="font-serif-luxury text-xl sm:text-2xl text-[#A1A1AA] leading-relaxed font-light italic max-w-3xl">
+          <p className="font-serif-luxury text-xl sm:text-2xl text-[#D4D4D8] leading-relaxed font-light italic max-w-3xl">
             &ldquo;{CEO_VISION.closing}&rdquo;
           </p>
         </div>
 
         {/* Fleet Stats */}
         <div className="mt-16 pt-16 border-t border-[#27272a]">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#71717A] mb-8">Current Operations</p>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-[#A1A1AA] mb-8">Current Operations</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[{ label: 'Premium SUVs', value: '17+' }, { label: 'Hi-Roof Buses', value: '7' }, { label: 'Companies', value: '7+' }, { label: 'Districts', value: '20' }].map((stat, idx) => (
+            {[{ label: 'Premium SUVs', value: '17+' }, { label: 'Hi-Roof Buses', value: '7' }, { label: 'Companies', value: '8+' }, { label: 'Districts', value: '20' }].map((stat, idx) => (
               <div key={idx}>
-                <p className="font-serif-luxury text-4xl sm:text-5xl text-[#E8D4A2] font-light">{stat.value}</p>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#71717A] mt-2">{stat.label}</p>
+                <p className="font-serif-luxury text-5xl sm:text-6xl text-[#E8D4A2] font-semibold leading-none tracking-tight">{stat.value}</p>
+                <p className="text-xs sm:text-[13px] uppercase tracking-[0.16em] text-[#A1A1AA] mt-2.5">{stat.label}</p>
               </div>
             ))}
           </div>

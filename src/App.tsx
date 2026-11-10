@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
+import { BrandShowcase } from './components/BrandShowcase';
 import { VenturesSection } from './components/VenturesSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { PhilosophySection } from './components/PhilosophySection';
@@ -25,6 +26,7 @@ function HomePage() {
       <main className="flex-grow">
         <Hero onExploreVentures={() => scrollTo('ventures')} onExploreAbout={() => scrollTo('about')} />
         <AboutSection />
+        <BrandShowcase />
         <VenturesSection />
         <ExperienceSection />
         <PhilosophySection />
