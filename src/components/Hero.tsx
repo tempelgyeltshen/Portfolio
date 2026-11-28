@@ -17,12 +17,14 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVentures, onExploreAbout })
 
           {/* Left: Text */}
           <div className="lg:col-span-7 space-y-8">
-            <div className="space-y-1">
-              <p className="text-xs tracking-[0.3em] uppercase text-[#C5A059] font-bold">Entrepreneur. Businessman. Investor.</p>
+            <div className="space-y-1 overflow-hidden">
+              <div className="animate-marquee whitespace-nowrap">
+                <p className="text-sm sm:text-base tracking-[0.3em] uppercase text-[#C5A059] font-bold">Entrepreneur. Businessman. Investor. • Entrepreneur. Businessman. Investor. • Entrepreneur. Businessman. Investor. • Entrepreneur. Businessman. Investor. •</p>
+              </div>
             </div>
 
             <div className="space-y-2">
-              <h1 className="font-serif-luxury text-[clamp(17px,5.6vw,22px)] sm:text-[40px] md:text-[48px] lg:text-[34px] xl:text-[42px] font-bold leading-[1.1] tracking-tight text-[#FAF9F6] whitespace-nowrap">
+              <h1 className="font-serif-luxury text-[clamp(22px,6.5vw,28px)] sm:text-[48px] md:text-[56px] lg:text-[42px] xl:text-[52px] font-bold leading-[1.1] tracking-tight text-[#FAF9F6] whitespace-nowrap">
                 <span className="text-[#C5A059] italic lowercase">pema&apos;s </span>High Quality Pvt Ltd
               </h1>
             </div>
