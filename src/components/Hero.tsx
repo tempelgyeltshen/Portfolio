@@ -12,7 +12,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVentures, onExploreAbout })
     <section id="hero" className="relative min-h-screen bg-[#09090b] text-[#f4f4f5] flex items-center overflow-hidden">
       <BhutaneseTextileBackground variant="dark" opacity={0.12} />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full pt-44 pb-16 sm:pt-52 lg:pt-56 lg:pb-20">
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full pt-44 pb-16 sm:pt-52 lg:pt-56 xl:pt-64 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* Left: Text */}

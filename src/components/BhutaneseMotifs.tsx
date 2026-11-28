@@ -50,7 +50,7 @@ export const BrandMonogram: React.FC<{ className?: string }> = ({ className = ''
       alt=""
       className="h-16 sm:h-20 w-auto shrink-0 object-contain transition-transform duration-300"
     />
-    <p className="font-bodoni font-normal leading-[1.1] tracking-tight text-[clamp(20px,5vw,30px)] sm:text-[36px] md:text-[48px] lg:text-[56px] xl:text-[64px] whitespace-nowrap">
+    <p className="font-bodoni font-normal leading-[1.1] tracking-tight text-[clamp(24px,6vw,34px)] sm:text-[42px] md:text-[54px] lg:text-[64px] xl:text-[72px] whitespace-nowrap">
       <span className="text-[#C5A059] italic lowercase">pema&apos;s </span>
       <span className="text-[#FAF9F6]">High Quality Pvt Ltd</span>
     </p>
