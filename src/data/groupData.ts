@@ -1,6 +1,8 @@
 import { CompanyItem, DestinationItem, DzongkhagItem, LeadershipPillar, CorporateValue, ThangkaArtItem } from '../types';
 import { ASSETS } from './assets';
 
+export const OFFICE_MAPS_URL = 'https://maps.app.goo.gl/juNqkP2sk93tePRM8';
+
 export const CHAIRMAN_INFO = {
   name: 'Mr. Pema Tshering',
   title: 'Chairman',

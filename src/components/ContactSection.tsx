@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CHAIRMAN_INFO } from '../data/groupData';
+import { CHAIRMAN_INFO, OFFICE_MAPS_URL } from '../data/groupData';
 import { Mail, Phone, MapPin, Send, CheckCircle2, X } from 'lucide-react';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
 import { PHONE_NUMBERS, PhoneNumberLinks } from './PhoneNumberLinks';
@@ -140,7 +140,7 @@ export const ContactSection: React.FC<{ onOpenContactModal: () => void }> = ({ o
               <MapPin className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
               <div>
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">Location</p>
-                <p className="text-sm text-[#D4D4D8]">Thimphu, Bhutan</p>
+                <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-sm text-[#D4D4D8] hover:text-[#C5A059] transition-colors">Thimphu, Bhutan</a>
               </div>
             </div>
           </div>

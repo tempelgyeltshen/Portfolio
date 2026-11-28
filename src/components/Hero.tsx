@@ -1,5 +1,5 @@
 import React from 'react';
-import { PRESIDENT_INFO, CHAIRMAN_INFO } from '../data/groupData';
+import { PRESIDENT_INFO, CHAIRMAN_INFO, OFFICE_MAPS_URL } from '../data/groupData';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
 
 interface HeroProps {
@@ -65,7 +65,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVentures, onExploreAbout })
               />
               <div className="mt-3 sm:mt-4 flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#A1A1AA]">
                 <span className="text-[#C5A059]">{CHAIRMAN_INFO.name}</span>
-                <span>Thimphu, Bhutan</span>
+                <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#C5A059] transition-colors">Thimphu, Bhutan</a>
               </div>
             </div>
           </div>

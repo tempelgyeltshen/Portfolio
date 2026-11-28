@@ -1,6 +1,6 @@
 import React from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
-import { CHAIRMAN_INFO } from '../data/groupData';
+import { CHAIRMAN_INFO, OFFICE_MAPS_URL } from '../data/groupData';
 import { BrandMonogram, BhutaneseTextileBackground } from './BhutaneseMotifs';
 import { PHONE_NUMBERS, PhoneNumberLinks } from './PhoneNumberLinks';
 
@@ -76,7 +76,7 @@ export const FooterSimple: React.FC = () => {
               </div>
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-3.5 h-3.5 text-[#C5A059] mt-0.5 shrink-0" />
-                <span className="text-xs sm:text-[13px] text-[#A1A1AA]">Thimphu, Bhutan</span>
+                <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-xs sm:text-[13px] text-[#A1A1AA] hover:text-[#C5A059] transition-colors">Thimphu, Bhutan</a>
               </div>
             </div>
           </div>
