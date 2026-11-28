@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -10,9 +10,29 @@ import { PhilosophySection } from './components/PhilosophySection';
 import { ContactSection, ContactModal } from './components/ContactSection';
 import { FooterSimple } from './components/FooterSimple';
 import { CompanyDetailPage } from './pages/CompanyDetailPage';
+import { BrandMonogram } from './components/BhutaneseMotifs';
 
 function HomePage() {
   const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [showContent, setShowContent] = useState(false);
+
+  useEffect(() => {
+    // Show logo for 2 seconds, then fade in content
+    const logoTimer = setTimeout(() => {
+      setShowContent(true);
+    }, 2000);
+
+    // Remove loading screen after content fades in
+    const contentTimer = setTimeout(() => {
+      setIsLoading(false);
+    }, 3000);
+
+    return () => {
+      clearTimeout(logoTimer);
+      clearTimeout(contentTimer);
+    };
+  }, []);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -21,21 +41,33 @@ function HomePage() {
 
   return (
     <>
-      <Navbar onOpenContact={() => setContactModalOpen(true)} />
+      {/* Loading Screen */}
+      {isLoading && (
+        <div className="fixed inset-0 z-[100] bg-[#09090b] flex items-center justify-center">
+          <div className={`transition-opacity duration-1000 ${showContent ? 'opacity-0' : 'opacity-100'}`}>
+            <BrandMonogram className="scale-150" />
+          </div>
+        </div>
+      )}
 
-      <main className="flex-grow">
-        <Hero onExploreVentures={() => scrollTo('ventures')} onExploreAbout={() => scrollTo('about')} />
-        <AboutSection />
-        <BrandShowcase />
-        <VenturesSection />
-        <ExperienceSection />
-        <PhilosophySection />
-        <ContactSection onOpenContactModal={() => setContactModalOpen(true)} />
-      </main>
+      {/* Main Content */}
+      <div className={`transition-opacity duration-1000 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
+        <Navbar onOpenContact={() => setContactModalOpen(true)} />
 
-      <FooterSimple />
+        <main className="flex-grow">
+          <Hero onExploreVentures={() => scrollTo('ventures')} onExploreAbout={() => scrollTo('about')} />
+          <AboutSection />
+          <BrandShowcase />
+          <VenturesSection />
+          <ExperienceSection />
+          <PhilosophySection />
+          <ContactSection onOpenContactModal={() => setContactModalOpen(true)} />
+        </main>
 
-      <ContactModal isOpen={contactModalOpen} onClose={() => setContactModalOpen(false)} />
+        <FooterSimple />
+
+        <ContactModal isOpen={contactModalOpen} onClose={() => setContactModalOpen(false)} />
+      </div>
     </>
   );
 }
