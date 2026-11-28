@@ -16,26 +16,26 @@ function HomePage() {
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [showContent, setShowContent] = useState(false);
-  const [logoVisible, setLogoVisible] = useState(false);
+  const [revealLogo, setRevealLogo] = useState(false);
 
   useEffect(() => {
-    // Fade in logo after 300ms
-    const fadeInTimer = setTimeout(() => {
-      setLogoVisible(true);
+    // Reveal logo with line mask effect after 300ms
+    const revealTimer = setTimeout(() => {
+      setRevealLogo(true);
     }, 300);
 
-    // Show logo for 2 seconds, then fade in content
+    // Show logo for 2.5 seconds, then fade in content
     const logoTimer = setTimeout(() => {
       setShowContent(true);
-    }, 2000);
+    }, 2500);
 
     // Remove loading screen after content fades in
     const contentTimer = setTimeout(() => {
       setIsLoading(false);
-    }, 3000);
+    }, 3500);
 
     return () => {
-      clearTimeout(fadeInTimer);
+      clearTimeout(revealTimer);
       clearTimeout(logoTimer);
       clearTimeout(contentTimer);
     };
@@ -51,16 +51,15 @@ function HomePage() {
       {/* Loading Screen */}
       {isLoading && (
         <div className="fixed inset-0 z-[100] bg-[#09090b] flex items-center justify-center">
-          <div className={`flex flex-col items-center gap-8 transition-all duration-1000 ${showContent ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
-            <div className={`transition-all duration-800 ${logoVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-              <BrandMonogram className="scale-150" />
+          <div className={`relative transition-all duration-1000 ${showContent ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
+            {/* Line mask reveal effect */}
+            <div className="overflow-hidden">
+              <div className={`transition-transform duration-1000 ease-out ${revealLogo ? 'translate-y-0' : 'translate-y-full'}`}>
+                <BrandMonogram className="scale-150" />
+              </div>
             </div>
-            {/* Loading indicator */}
-            <div className={`flex gap-2 transition-all duration-800 delay-200 ${logoVisible ? 'opacity-100' : 'opacity-0'}`}>
-              <div className="w-2 h-2 bg-[#C5A059] rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-              <div className="w-2 h-2 bg-[#C5A059] rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-              <div className="w-2 h-2 bg-[#C5A059] rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-            </div>
+            {/* Elegant gold line */}
+            <div className={`w-24 h-px bg-[#C5A059] mx-auto mt-6 transition-all duration-1000 ease-out ${revealLogo ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0 origin-center'}`}></div>
           </div>
         </div>
       )}
