@@ -3,7 +3,6 @@ import { GROUP_COMPANIES } from '../data/groupData';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
-import { BrandName } from './BrandName';
 
 const COMPANY_ROLES: Record<string, string> = {
   'thangka': 'Founder & Patron',
@@ -27,7 +26,7 @@ export const VenturesSection: React.FC = () => {
             <span className="h-px w-12 bg-[#C5A059]/40" />
           </div>
           <h2 className="font-serif-luxury text-4xl sm:text-5xl font-normal tracking-tight text-[#FAF9F6] leading-[1.1]">
-            <BrandName sizeClassName="text-[0.72em]" className="text-[#FAF9F6]" />
+            Our Ventures
           </h2>
           <p className="text-sm sm:text-base text-[#A1A1AA] max-w-lg">8+ companies across 6 industries, serving all 20 districts of Bhutan.</p>
         </div>

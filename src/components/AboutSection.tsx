@@ -1,7 +1,6 @@
 import React from 'react';
 import { CHAIRMAN_INFO } from '../data/groupData';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
-import { BrandName } from './BrandName';
 
 export const AboutSection: React.FC = () => {
   return (
@@ -46,7 +45,7 @@ export const AboutSection: React.FC = () => {
 
             <div className="pt-8">
               <p className="text-sm font-medium text-[#18181B]">{CHAIRMAN_INFO.name}</p>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mt-1">{CHAIRMAN_INFO.title} &bull; <BrandName sizeClassName="text-[11px] uppercase tracking-[0.2em]" onLight /></p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mt-1">{CHAIRMAN_INFO.title}</p>
             </div>
           </div>
 

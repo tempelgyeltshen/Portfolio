@@ -1,6 +1,5 @@
 import React from 'react';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
-import { BrandName } from './BrandName';
 
 const EXPERIENCE_ITEMS = [
   {
@@ -52,7 +51,6 @@ export const ExperienceSection: React.FC = () => {
 
               <div className="lg:col-span-5 space-y-2">
                 <h3 className="font-serif-luxury text-xl font-medium text-[#18181B]">{item.title}</h3>
-                <BrandName as="p" sizeClassName="text-[11px] uppercase tracking-[0.16em]" onLight />
                 <p className="text-sm sm:text-base text-[#3F3F46] leading-relaxed mt-3">{item.description}</p>
               </div>
 

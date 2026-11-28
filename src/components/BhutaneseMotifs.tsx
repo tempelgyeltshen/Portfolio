@@ -1,5 +1,4 @@
 import React from 'react';
-import { BrandName } from './BrandName';
 
 export const BhutaneseTextileBackground: React.FC<{
   variant?: 'dark' | 'light';
@@ -51,6 +50,9 @@ export const BrandMonogram: React.FC<{ className?: string }> = ({ className = ''
       alt=""
       className="h-16 sm:h-20 w-auto shrink-0 object-contain transition-transform duration-300"
     />
-    <BrandName sizeClassName="text-[13px] sm:text-[14px] lg:text-[15px] xl:text-[16px]" />
+    <p className="font-bodoni font-normal leading-[1.1] tracking-tight text-[clamp(40px,6vw,52px)] sm:text-[56px] md:text-[60px] lg:text-[64px] xl:text-[68px]">
+      <span className="text-[#C5A059] italic lowercase">pema&apos;s </span>
+      <span className="text-[#FAF9F6]">High Quality Pvt Ltd</span>
+    </p>
   </div>
 );

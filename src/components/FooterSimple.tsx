@@ -3,7 +3,6 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 import { CHAIRMAN_INFO } from '../data/groupData';
 import { BrandMonogram, BhutaneseTextileBackground } from './BhutaneseMotifs';
 import { PHONE_NUMBERS, PhoneNumberLinks } from './PhoneNumberLinks';
-import { BrandName } from './BrandName';
 
 export const FooterSimple: React.FC = () => {
   const scrollTo = (id: string) => {
@@ -87,7 +86,7 @@ export const FooterSimple: React.FC = () => {
         {/* Bottom Bar */}
         <div className="py-6 border-t border-[#27272a]/60 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
-            &copy; {new Date().getFullYear()} <BrandName as="span" sizeClassName="text-[10px] uppercase tracking-[0.15em]" className="text-[#A1A1AA]" />. All rights reserved.
+            &copy; {new Date().getFullYear()} <span className="whitespace-nowrap">Pema&apos;s High Quality Pvt Ltd.</span> All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <span className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA]">Thimphu, Bhutan</span>

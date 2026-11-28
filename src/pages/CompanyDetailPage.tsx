@@ -4,7 +4,6 @@ import { GROUP_COMPANIES } from '../data/groupData';
 import { ArrowLeft, MapPin, Mail, Phone, Car, Users, Shield, Globe, FileText, Download } from 'lucide-react';
 import { BrandMonogram, BhutaneseTextileBackground } from '../components/BhutaneseMotifs';
 import { PHONE_NUMBERS, PhoneNumberLinks } from '../components/PhoneNumberLinks';
-import { BrandName } from '../components/BrandName';
 
 const CAR_RENTAL_FLEET = {
   stats: [
@@ -295,7 +294,7 @@ export const CompanyDetailPage: React.FC = () => {
             <div className="flex items-center gap-6">
               <Link to="/" className="text-xs text-[#A1A1AA] hover:text-[#C5A059] transition-colors">Home</Link>
               <span className="text-[#27272a]">|</span>
-              <span className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA]">&copy; {new Date().getFullYear()} <BrandName as="span" sizeClassName="text-[10px] uppercase tracking-[0.15em]" className="text-[#A1A1AA]" /></span>
+              <span className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA]">&copy; {new Date().getFullYear()} <span className="whitespace-nowrap">Pema&apos;s High Quality Pvt Ltd</span></span>
             </div>
           </div>
         </div>
