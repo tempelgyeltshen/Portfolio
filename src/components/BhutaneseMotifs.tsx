@@ -49,7 +49,7 @@ export const BrandMonogram: React.FC<{ className?: string; stacked?: boolean }> 
     className={`flex flex-col items-center justify-center gap-1.5 text-center ${className}`}
   >
     <img
-      src="/assets/Logo.png"
+      src="/assets/Logo.png?v=2"
       alt=""
       className={`${stacked ? 'h-14 sm:h-16' : 'h-14 sm:h-16'} w-auto shrink-0 object-contain transition-transform duration-300`}
     />
