@@ -12,6 +12,8 @@ export interface CompanyItem {
   location?: string;
   contactEmail?: string;
   tagline?: string;
+  /** Downloadable PDF brochure, relative to the site root. */
+  brochure?: string;
 }
 
 export interface DestinationItem {

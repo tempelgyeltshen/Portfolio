@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { GROUP_COMPANIES } from '../data/groupData';
-import { ArrowLeft, MapPin, Mail, Phone, Car, Users, Shield, Globe } from 'lucide-react';
+import { ArrowLeft, MapPin, Mail, Phone, Car, Users, Shield, Globe, FileText, Download } from 'lucide-react';
 import { BrandMonogram, BhutaneseTextileBackground } from '../components/BhutaneseMotifs';
 
 const CAR_RENTAL_FLEET = {
@@ -173,6 +173,35 @@ export const CompanyDetailPage: React.FC = () => {
                   <p className="text-sm text-[#A1A1AA] leading-relaxed font-light">{s.description}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* Brochure Download */}
+        {company.brochure && (
+          <div className="mb-20">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">BROCHURE</span>
+              <span className="h-px w-12 bg-[#C5A059]/40" />
+            </div>
+            <div className="border border-[#27272a] p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
+              <FileText className="w-8 h-8 text-[#C5A059] shrink-0" />
+              <div className="flex-1">
+                <h3 className="font-serif-luxury text-xl sm:text-2xl text-[#FAF9F6] font-light mb-2">
+                  {company.name} — Brochure
+                </h3>
+                <p className="text-sm text-[#A1A1AA] leading-relaxed font-light">
+                  Our services, offering, and contact details in one downloadable PDF.
+                </p>
+              </div>
+              <a
+                href={company.brochure}
+                download={`${company.name} - Brochure.pdf`}
+                className="inline-flex items-center justify-center gap-2 shrink-0 border border-[#C5A059] px-6 py-3 text-[11px] uppercase tracking-[0.2em] text-[#C5A059] hover:bg-[#C5A059] hover:text-[#09090b] transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Download Brochure
+              </a>
             </div>
           </div>
         )}

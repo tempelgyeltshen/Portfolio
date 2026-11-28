@@ -28,6 +28,11 @@ export const ASSETS = {
   hitokara1: '/assets/hitokora.jpg',
   hitokara2: '/assets/karokae.webp',
 
+  // Brochures & Downloads
+  thangkaBrochure: '/assets/brochure/thangka%20brochure%202026.pdf',
+  carRentalBrochure: '/assets/brochure/HQCR%20car%20fleets.pdf',
+  travelersBrochure: '/assets/brochure/BLHT%20Brochure%20updated.pdf',
+
   // Leadership
   chairman_pema_tshering: '/assets/chairman_pema_tshering.png',
   ceo_pic: '/assets/ceo.png',

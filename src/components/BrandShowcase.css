@@ -86,43 +86,59 @@
   mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
 
+/* Track holds two identical groups; shifting it by half keeps the loop seamless. */
 .hq-brand-track {
   display: flex;
   width: max-content;
-  max-width: none;
+  animation: hq-brand-scroll 30s linear infinite;
   will-change: transform;
-  animation: hq-brand-scroll 38s linear infinite;
-}
-
-.hq-brand-track:hover,
-.hq-brand-track:focus-within {
-  animation-play-state: paused;
 }
 
 .hq-brand-group {
   display: flex;
-  flex: 0 0 auto;
   align-items: center;
+  gap: 3.5rem;
+  /* Trailing gap keeps both halves exactly equal in width. */
+  padding: 0 3.5rem 0 0;
   margin: 0;
-  padding: 0;
   list-style: none;
 }
 
+@media (min-width: 768px) {
+  .hq-brand-group {
+    gap: 5.5rem;
+    padding-right: 5.5rem;
+  }
+}
+
+@keyframes hq-brand-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Let readers stop the motion while inspecting a logo. */
+.hq-brand-viewport:hover .hq-brand-track,
+.hq-brand-viewport:focus-within .hq-brand-track {
+  animation-play-state: paused;
+}
+
 .hq-brand-item {
-  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
+  width: 132px;
   height: 52px;
-  padding-left: 1.9rem;
-  padding-right: 1.9rem;
 }
 
 @media (min-width: 768px) {
   .hq-brand-item {
-    height: 60px;
-    padding-left: 2.6rem;
-    padding-right: 2.6rem;
+    width: 168px;
+    height: 64px;
   }
 }
 
@@ -174,62 +190,39 @@
   flex: 0 0 auto;
 }
 
-/* Real logo image: fixed height, natural aspect ratio preserved. */
+/* Real logo image: every logo fills the same box, never distorted. */
 .hq-brand-logo {
   display: block;
-  height: 30px;
-  width: auto;
-  max-width: none;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  opacity: 0.8;
-  filter: grayscale(1);
-  transition: opacity 250ms ease, filter 250ms ease;
-}
-
-@media (min-width: 768px) {
-  .hq-brand-logo {
-    height: 36px;
-  }
+  opacity: 0.9;
+  transition: opacity 250ms ease, transform 250ms ease;
 }
 
 .hq-brand-item:hover .hq-brand-logo {
   opacity: 1;
-  filter: grayscale(0);
+  transform: scale(1.04);
 }
 
-@keyframes hq-brand-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-/* Accessibility: no motion, no duplicated copy, manual scrolling instead. */
 @media (prefers-reduced-motion: reduce) {
   .hq-brand-track {
     animation: none;
-    transform: none;
+    width: 100%;
   }
 
-  .hq-brand-viewport {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    -webkit-mask-image: none;
-    mask-image: none;
+  .hq-brand-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
   }
 
+  /* The duplicated group is only needed for the animation. */
   .hq-brand-group[aria-hidden='true'] {
     display: none;
   }
 
-  .hq-brand-logo {
-    filter: none;
-    opacity: 0.85;
-  }
-
-  .hq-brand-wordmark {
-    opacity: 0.85;
+  .hq-brand-item:hover .hq-brand-logo {
+    transform: none;
   }
 }

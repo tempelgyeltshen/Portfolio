@@ -39,12 +39,28 @@ export const AboutSection: React.FC = () => {
               {CHAIRMAN_INFO.fullMessage[1]}
             </p>
 
+            <p className="text-lg sm:text-xl text-[#3F3F46] leading-relaxed font-light">
+              Today the group turns over more than Nu. 100 crore a year, and we have been serving our customers in Bhutan for over twenty years &mdash; a record built on consistency, trusted partnerships, and steady reinvestment in Bhutanese enterprise.
+            </p>
+
             <div className="pt-8">
               <p className="text-sm font-medium text-[#18181B]">{CHAIRMAN_INFO.name}</p>
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mt-1">{CHAIRMAN_INFO.title} &bull; <span className="whitespace-nowrap">{CHAIRMAN_INFO.company}</span></p>
             </div>
           </div>
 
+        </div>
+
+        {/* Milestones */}
+        <div className="mt-24 pt-12 border-t border-[#E4E4E7] grid grid-cols-1 sm:grid-cols-2 gap-12">
+          <div>
+            <span className="font-serif-luxury text-4xl sm:text-5xl font-light text-[#8A7347]">20+</span>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mt-3">Years in business</p>
+          </div>
+          <div>
+            <span className="font-serif-luxury text-4xl sm:text-5xl font-light text-[#8A7347]">Nu. 100 Cr</span>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mt-3">Annual turnover</p>
+          </div>
         </div>
 
         {/* Values Row */}

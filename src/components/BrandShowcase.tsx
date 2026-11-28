@@ -13,15 +13,13 @@ type Brand = {
 /**
  * Partner & collaborator brands.
  * Drop a logo file into public/assets and set `logo: '/assets/<file>'` to use it;
- * the marquee keeps every logo at a fixed height with its natural aspect ratio.
+ * every logo is fitted into the same fixed box so the row stays evenly weighted.
  */
 const BRANDS: Brand[] = [
-  { name: 'YATO' },
-  { name: 'Amankora', wordmarkClassName: 'hq-brand-wordmark-serif' },
-  { name: 'Toyota' },
-  { name: 'GWM' },
-  { name: 'Drukair' },
-  { name: 'Bhutan Airlines' },
+  { name: 'Amankora', logo: '/assets/amankora.png' },
+  { name: 'Bosch', logo: '/assets/Bosch-Logo.png' },
+  { name: 'KSEIBI', logo: '/assets/KSEIBI-LOGO-1920x666-1-1024x355.png' },
+  { name: 'YATO', logo: '/assets/yato-tools.svg' },
 ];
 
 const BrandMark: React.FC<{ brand: Brand }> = ({ brand }) => {

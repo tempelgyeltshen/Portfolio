@@ -84,7 +84,8 @@ export const GROUP_COMPANIES: CompanyItem[] = [
       ASSETS.thangpainting3
     ],
     location: 'Thimphu, Paro, Lobesa, Gangtey, Bumthang',
-    tagline: 'A Sacred Bridge Between Heritage and Fine Art'
+    tagline: 'A Sacred Bridge Between Heritage and Fine Art',
+    brochure: ASSETS.thangkaBrochure
   },
   {
     id: 'car-rental',
@@ -111,7 +112,8 @@ export const GROUP_COMPANIES: CompanyItem[] = [
       ASSETS.carental3
     ],
     location: 'Thimphu, Bhutan',
-    tagline: 'Safety, Comfort, and Dependability on Bhutan Highways'
+    tagline: 'Safety, Comfort, and Dependability on Bhutan Highways',
+    brochure: ASSETS.carRentalBrochure
   },
   {
     id: 'travelers',
@@ -137,7 +139,8 @@ export const GROUP_COMPANIES: CompanyItem[] = [
     ],
     location: 'Thimphu, Bhutan (Servicing All Regions)',
     contactEmail: 'pemsbumthap@gmail.com',
-    tagline: 'Elevating Bhutanese Hospitality to Global Luxury Standards'
+    tagline: 'Elevating Bhutanese Hospitality to Global Luxury Standards',
+    brochure: ASSETS.travelersBrochure
   },
   {
     id: 'enterprise',
