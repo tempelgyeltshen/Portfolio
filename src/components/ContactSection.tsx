@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CHAIRMAN_INFO, OFFICE_MAPS_URL, OFFICE_MAPS_EMBED } from '../data/groupData';
 import { Mail, Phone, MapPin, Send, CheckCircle2, X } from 'lucide-react';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
@@ -7,15 +7,30 @@ import { PHONE_NUMBERS, PhoneNumberLinks } from './PhoneNumberLinks';
 export const ContactModal: React.FC<{
   isOpen: boolean;
   onClose: () => void;
-  initialTopic?: string;
-}> = ({ isOpen, onClose, initialTopic }) => {
+}> = ({ isOpen, onClose }) => {
   const [formData, setFormData] = useState({
-    name: '', email: '', organization: '',
+    name: '', email: '',
     inquiryType: 'Car Rental Inquiry',
-    message: initialTopic ? `Inquiring regarding ${initialTopic}: ` : '',
+    message: '',
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setSubmitted(false);
+      setLoading(false);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -23,7 +38,7 @@ export const ContactModal: React.FC<{
     e.preventDefault();
     setLoading(true);
     const subject = encodeURIComponent(`Inquiry - ${formData.inquiryType}`);
-    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nOrg: ${formData.organization}\nType: ${formData.inquiryType}\n\n${formData.message}`);
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\nType: ${formData.inquiryType}\n\n${formData.message}`);
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
@@ -31,15 +46,15 @@ export const ContactModal: React.FC<{
     }, 600);
   };
 
-  const handleReset = () => {
+  const handleDone = () => {
     setSubmitted(false);
-    setFormData({ name: '', email: '', organization: '', inquiryType: 'Car Rental Inquiry', message: '' });
+    setFormData({ name: '', email: '', inquiryType: 'Car Rental Inquiry', message: '' });
     onClose();
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onClick={onClose}>
-      <div className="relative w-full max-w-xl bg-[#09090b] border border-[#27272a] p-8 sm:p-10 max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+      <div className="relative w-full max-w-xl bg-[#09090b] border border-[#27272a] p-8 sm:p-10 max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-label="Contact form" onClick={e => e.stopPropagation()}>
         <button onClick={onClose} className="absolute top-6 right-6 text-[#A1A1AA] hover:text-[#C5A059] transition-colors" aria-label="Close">
           <X className="w-5 h-5" />
         </button>
@@ -51,7 +66,7 @@ export const ContactModal: React.FC<{
               <h3 className="font-serif-luxury text-2xl text-[#FAF9F6]">Inquiry Received</h3>
               <p className="text-sm text-[#D4D4D8] max-w-sm mx-auto">Thank you. We will review your message within 24 business hours.</p>
             </div>
-            <button onClick={handleReset} className="text-[11px] uppercase tracking-[0.2em] text-[#C5A059] hover:text-[#E8D4A2] transition-colors">Close</button>
+            <button onClick={handleDone} className="text-[11px] uppercase tracking-[0.2em] text-[#C5A059] hover:text-[#E8D4A2] transition-colors">Done</button>
           </div>
         ) : (
           <div>

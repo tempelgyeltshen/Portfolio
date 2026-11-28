@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { GROUP_COMPANIES } from '../data/groupData';
+import { GROUP_COMPANIES, COMPANY_ROLES } from '../data/groupData';
 import { ArrowLeft, MapPin, Mail, Phone, Car, Users, Shield, Globe, FileText, Download } from 'lucide-react';
 import { BrandMonogram, BhutaneseTextileBackground } from '../components/BhutaneseMotifs';
 import { PHONE_NUMBERS, PhoneNumberLinks } from '../components/PhoneNumberLinks';
@@ -40,16 +40,6 @@ const CAR_RENTAL_FLEET = {
     { title: 'Family & Individual', description: 'Personal vehicle rentals with chauffeur for families and small groups.' },
     { title: 'Event Transportation', description: 'Coordinated fleet deployment for weddings, festivals, and special occasions.' },
   ],
-};
-
-const COMPANY_ROLES: Record<string, string> = {
-  'thangka': 'Founder & Patron',
-  'car-rental': 'President & CEO',
-  'travelers': 'Founder & Director',
-  'enterprise': 'Chairman',
-  'food-247': 'Founder',
-  'hitokara': 'Founder & Owner',
-  'trading': 'Managing Director',
 };
 
 export const CompanyDetailPage: React.FC = () => {

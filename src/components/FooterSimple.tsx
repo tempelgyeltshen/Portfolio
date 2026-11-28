@@ -88,9 +88,7 @@ export const FooterSimple: React.FC = () => {
           <p className="text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
             &copy; {new Date().getFullYear()} <span className="whitespace-nowrap">Pema&apos;s High Quality Pvt Ltd.</span> All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <span className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA]">Thimphu, Bhutan</span>
-          </div>
+          <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA] hover:text-[#C5A059] transition-colors">Thimphu, Bhutan</a>
         </div>
 
       </div>

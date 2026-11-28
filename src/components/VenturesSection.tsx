@@ -1,18 +1,8 @@
 import React from 'react';
-import { GROUP_COMPANIES } from '../data/groupData';
+import { GROUP_COMPANIES, COMPANY_ROLES } from '../data/groupData';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
-
-const COMPANY_ROLES: Record<string, string> = {
-  'thangka': 'Founder & Patron',
-  'car-rental': 'President & CEO',
-  'travelers': 'Founder & Director',
-  'enterprise': 'Chairman',
-  'food-247': 'Founder',
-  'hitokara': 'Founder & Owner',
-  'trading': 'Managing Director',
-};
 
 export const VenturesSection: React.FC = () => {
   return (
