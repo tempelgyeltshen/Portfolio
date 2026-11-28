@@ -54,7 +54,7 @@ function HomePage() {
           <div className={`relative transition-all duration-1000 ${showContent ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
             {/* Fade in reveal effect */}
             <div className={`transition-all duration-1200 ease-out ${revealLogo ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-              <BrandMonogram className="scale-150" />
+              <BrandMonogram className="scale-100 sm:scale-110 lg:scale-125" />
             </div>
             {/* Elegant gold line */}
             <div className={`w-24 h-px bg-[#C5A059] mx-auto mt-6 transition-all duration-1200 ease-out delay-200 ${revealLogo ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0 origin-center'}`}></div>
