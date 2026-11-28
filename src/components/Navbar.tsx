@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BrandMonogram } from './BhutaneseMotifs';
 
@@ -18,11 +18,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const [isVisible, setIsVisible] = useState(true);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-      const scrollPosition = window.scrollY + 200;
+      const currentScrollY = window.scrollY;
+      const scrollThreshold = 50;
+
+      // Hide navbar on scroll down, show on scroll up
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+      }
+
+      lastScrollY.current = currentScrollY;
+      setIsScrolled(currentScrollY > scrollThreshold);
+
+      // Update active section
+      const scrollPosition = currentScrollY + 200;
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
         if (el) {
@@ -46,14 +61,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   };
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-[#09090b]/95 backdrop-blur-md border-b border-[#C5A059]/10 py-4' : 'bg-transparent py-6 sm:py-8'}`}>
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'} ${isScrolled ? 'bg-[#09090b]/98 backdrop-blur-lg border-b border-[#C5A059]/20 py-3 shadow-lg' : 'bg-transparent py-6 sm:py-8'}`}>
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between relative">
-        <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               onClick={() => scrollTo(item.id)}
-              className={`relative py-1 text-[11px] tracking-[0.22em] font-medium uppercase transition-colors duration-200 focus:outline-none ${
+              className={`relative py-1 text-[11px] tracking-[0.22em] font-medium uppercase transition-all duration-200 focus:outline-none ${
                 activeSection === item.id ? 'text-[#C5A059]' : 'text-[#A1A1AA] hover:text-white'
               }`}
             >
@@ -63,14 +78,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
           ))}
         </nav>
 
-        <a href="#hero" onClick={(e) => { e.preventDefault(); scrollTo('hero'); }} className="absolute left-1/2 -translate-x-1/2 group focus:outline-none">
+        <a href="#hero" onClick={(e) => { e.preventDefault(); scrollTo('hero'); }} className="absolute left-1/2 -translate-x-1/2 group focus:outline-none transition-transform duration-300 hover:scale-105">
           <BrandMonogram />
         </a>
 
         <div className="hidden md:flex items-center">
           <button
             onClick={onOpenContact}
-            className="text-[11px] uppercase tracking-[0.22em] text-[#C5A059] hover:text-[#E8D4A2] transition-colors font-medium"
+            className="text-[11px] uppercase tracking-[0.22em] text-[#C5A059] hover:text-[#E8D4A2] transition-all duration-200 font-medium hover:scale-105"
           >
             CONTACT
           </button>
