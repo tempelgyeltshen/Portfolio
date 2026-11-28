@@ -6,7 +6,7 @@ export const CHAIRMAN_INFO = {
   title: 'Chairman',
   company: "Pema's High Quality Pvt Ltd",
   email: 'pemsbumthap@gmail.com',
-  phone: '+975 17377777',
+  phone: '+975 17377777 / +975 77444445',
   website: 'www.bhutanlhtours.com',
   webUrl: 'http://www.bhutanlhtours.com',
   portraitImage: ASSETS.chairman_pema_tshering,
