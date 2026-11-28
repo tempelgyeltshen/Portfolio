@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MessageCircle, MessageSquare } from 'lucide-react';
+import { MessageCircle, MessageSquare } from 'lucide-react';
 
 interface PhoneNumberLinksProps {
   display: string;
@@ -17,9 +17,8 @@ export const PhoneNumberLinks: React.FC<PhoneNumberLinksProps> = ({
   <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${className}`}>
     <a
       href={`tel:${telNumber}`}
-      className="inline-flex items-center gap-1.5 text-inherit transition-colors hover:text-[#C5A059]"
+      className="inline-flex items-center text-inherit transition-colors hover:text-[#C5A059]"
     >
-      <Phone className="h-3 w-3 shrink-0 text-[#C5A059]" />
       {display}
     </a>
     <span className="inline-flex items-center gap-2">
