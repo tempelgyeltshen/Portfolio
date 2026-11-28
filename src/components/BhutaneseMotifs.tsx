@@ -46,16 +46,14 @@ export const BrandMonogram: React.FC<{ className?: string; stacked?: boolean }> 
   stacked = false,
 }) => (
   <div
-    className={`flex ${stacked
-      ? 'flex-col items-start gap-1.5'
-      : 'flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3 md:flex-col md:items-start md:gap-1.5 lg:flex-row lg:items-center lg:gap-2.5 xl:gap-3'} ${className}`}
+    className={`flex flex-col items-center justify-center gap-1.5 text-center ${className}`}
   >
     <img
       src="/assets/Logo.png"
       alt=""
-      className={`${stacked ? 'h-11 sm:h-12' : 'h-11 sm:h-12 md:h-12 lg:h-11 xl:h-12'} w-auto shrink-0 object-contain transition-transform duration-300`}
+      className={`${stacked ? 'h-11 sm:h-12' : 'h-10 sm:h-11'} w-auto shrink-0 object-contain transition-transform duration-300`}
     />
-    <span className="whitespace-nowrap font-display-luxury text-[10.5px] font-semibold tracking-[0.06em] text-[#E8D4A2] sm:text-[11px] md:text-[10.5px] lg:text-[11.5px] xl:text-[14px]">
+    <span className="whitespace-nowrap text-center font-display-luxury text-[10.5px] font-semibold tracking-[0.06em] text-[#E8D4A2] sm:text-[11px] lg:text-[11.5px] xl:text-[14px]">
       <span className="font-normal lowercase tracking-[0.08em] text-[#D4D4D8]">pema&apos;s </span>
       High Quality Pvt Ltd
     </span>
