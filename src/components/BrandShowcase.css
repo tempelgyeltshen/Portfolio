@@ -202,9 +202,19 @@
   transition: opacity 250ms ease, transform 250ms ease;
 }
 
+.hq-brand-logo-large {
+  padding: 4px;
+  transform: scale(1.3);
+}
+
 .hq-brand-item:hover .hq-brand-logo {
   opacity: 1;
   transform: scale(1.04);
+}
+
+.hq-brand-item:hover .hq-brand-logo-large {
+  opacity: 1;
+  transform: scale(1.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

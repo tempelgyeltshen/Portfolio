@@ -8,6 +8,8 @@ type Brand = {
   logo?: string;
   /** Optional wordmark styling tweaks for partner brands without a logo file. */
   wordmarkClassName?: string;
+  /** Optional logo styling tweaks for brands with a logo file. */
+  logoClassName?: string;
 };
 
 /**
@@ -16,7 +18,7 @@ type Brand = {
  * every logo is fitted into the same fixed box so the row stays evenly weighted.
  */
 const BRANDS: Brand[] = [
-  { name: 'Amankora', logo: '/assets/amankora.png' },
+  { name: 'Amankora', logo: '/assets/amankora.png', logoClassName: 'hq-brand-logo-large' },
   { name: 'Bosch', logo: '/assets/Bosch-Logo.png' },
   { name: 'KSEIBI', logo: '/assets/KSEIBI-LOGO-1920x666-1-1024x355.png' },
   { name: 'YATO', logo: '/assets/yato-tools.svg' },
@@ -24,7 +26,7 @@ const BRANDS: Brand[] = [
 
 const BrandMark: React.FC<{ brand: Brand }> = ({ brand }) => {
   if (brand.logo) {
-    return <img className="hq-brand-logo" src={brand.logo} alt={brand.name} loading="lazy" draggable={false} />;
+    return <img className={`hq-brand-logo ${brand.logoClassName ?? ''}`.trim()} src={brand.logo} alt={brand.name} loading="lazy" draggable={false} />;
   }
 
   return (
