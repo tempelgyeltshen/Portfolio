@@ -18,11 +18,11 @@ export const Hero: React.FC<HeroProps> = ({ onExploreVentures, onExploreAbout })
           {/* Left: Text */}
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-1">
-              <p className="text-xs tracking-[0.3em] uppercase text-[#C5A059] font-medium">Entrepreneur. Businessman. Investor.</p>
+              <p className="text-xs tracking-[0.3em] uppercase text-[#C5A059] font-bold">Entrepreneur. Businessman. Investor.</p>
             </div>
 
             <div className="space-y-2">
-              <h1 className="font-serif-luxury text-[clamp(17px,5.6vw,22px)] sm:text-[40px] md:text-[48px] lg:text-[34px] xl:text-[42px] font-normal leading-[1.1] tracking-tight text-[#FAF9F6] whitespace-nowrap">
+              <h1 className="font-serif-luxury text-[clamp(17px,5.6vw,22px)] sm:text-[40px] md:text-[48px] lg:text-[34px] xl:text-[42px] font-bold leading-[1.1] tracking-tight text-[#FAF9F6] whitespace-nowrap">
                 <span className="text-[#C5A059] italic lowercase">pema&apos;s </span>High Quality Pvt Ltd
               </h1>
             </div>
