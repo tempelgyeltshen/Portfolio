@@ -2,6 +2,7 @@ import { CompanyItem, DestinationItem, DzongkhagItem, LeadershipPillar, Corporat
 import { ASSETS } from './assets';
 
 export const OFFICE_MAPS_URL = 'https://maps.app.goo.gl/juNqkP2sk93tePRM8';
+export const OFFICE_MAPS_EMBED = 'https://www.google.com/maps?q=High+Quality+Thangkha+Painting+Gallery%2C+Thimphu&output=embed';
 
 export const CHAIRMAN_INFO = {
   name: 'Mr. Pema Tshering',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CHAIRMAN_INFO, OFFICE_MAPS_URL } from '../data/groupData';
+import { CHAIRMAN_INFO, OFFICE_MAPS_URL, OFFICE_MAPS_EMBED } from '../data/groupData';
 import { Mail, Phone, MapPin, Send, CheckCircle2, X } from 'lucide-react';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
 import { PHONE_NUMBERS, PhoneNumberLinks } from './PhoneNumberLinks';
@@ -153,6 +153,17 @@ export const ContactSection: React.FC<{ onOpenContactModal: () => void }> = ({ o
               Start a Conversation
             </button>
           </div>
+        </div>
+
+        <div className="mt-10 sm:mt-12 border border-[#27272a] overflow-hidden">
+          <iframe
+            src={OFFICE_MAPS_EMBED}
+            title="High Quality Group location — Thimphu, Bhutan"
+            className="w-full h-64 sm:h-80"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>
