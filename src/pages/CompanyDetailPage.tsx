@@ -3,6 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import { GROUP_COMPANIES } from '../data/groupData';
 import { ArrowLeft, MapPin, Mail, Phone, Car, Users, Shield, Globe, FileText, Download } from 'lucide-react';
 import { BrandMonogram, BhutaneseTextileBackground } from '../components/BhutaneseMotifs';
+import { PHONE_NUMBERS, PhoneNumberLinks } from '../components/PhoneNumberLinks';
+import { BrandName } from '../components/BrandName';
 
 const CAR_RENTAL_FLEET = {
   stats: [
@@ -82,7 +84,7 @@ export const CompanyDetailPage: React.FC = () => {
       </nav>
 
       {/* Hero */}
-      <div className="relative pt-20">
+      <div className="relative pt-24">
         <div className="relative aspect-[16/9] max-h-[300px] sm:max-h-[400px] lg:max-h-[500px] overflow-hidden">
           <img src={company.image} alt={company.name} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/30 to-transparent" />
@@ -101,7 +103,7 @@ export const CompanyDetailPage: React.FC = () => {
 
       {/* Fleet Stats */}
       {isCarRental && (
-        <div className="border-y border-[#27272a] py-16">
+        <div className="border-y border-[#27272a] py-10 sm:py-12">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
             <p className="text-[11px] uppercase tracking-[0.3em] text-[#A1A1AA] mb-8 text-center">Fleet at a Glance</p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
@@ -123,10 +125,10 @@ export const CompanyDetailPage: React.FC = () => {
       )}
 
       {/* Content */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-20">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-20">
         {/* About */}
-        <div className="mb-20">
-          <div className="flex items-center gap-3 mb-8">
+        <div className="mb-14">
+          <div className="flex items-center gap-3 mb-6">
             <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">ABOUT</span>
             <span className="h-px w-12 bg-[#C5A059]/40" />
           </div>
@@ -137,8 +139,8 @@ export const CompanyDetailPage: React.FC = () => {
 
         {/* Fleet Details */}
         {isCarRental && (
-          <div className="mb-20">
-            <div className="flex items-center gap-3 mb-8">
+          <div className="mb-14">
+            <div className="flex items-center gap-3 mb-6">
               <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">FLEET</span>
               <span className="h-px w-12 bg-[#C5A059]/40" />
             </div>
@@ -161,8 +163,8 @@ export const CompanyDetailPage: React.FC = () => {
 
         {/* Services */}
         {isCarRental && (
-          <div className="mb-20">
-            <div className="flex items-center gap-3 mb-8">
+          <div className="mb-14">
+            <div className="flex items-center gap-3 mb-6">
               <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">SERVICES</span>
               <span className="h-px w-12 bg-[#C5A059]/40" />
             </div>
@@ -179,8 +181,8 @@ export const CompanyDetailPage: React.FC = () => {
 
         {/* Brochure Download */}
         {company.brochure && (
-          <div className="mb-20">
-            <div className="flex items-center gap-3 mb-8">
+          <div className="mb-14">
+            <div className="flex items-center gap-3 mb-6">
               <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">BROCHURE</span>
               <span className="h-px w-12 bg-[#C5A059]/40" />
             </div>
@@ -208,8 +210,8 @@ export const CompanyDetailPage: React.FC = () => {
 
         {/* Gallery */}
         {company.gallery && company.gallery.length > 0 && (
-          <div className="mb-20">
-            <div className="flex items-center gap-3 mb-8">
+          <div className="mb-14">
+            <div className="flex items-center gap-3 mb-6">
               <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">GALLERY</span>
               <span className="h-px w-12 bg-[#C5A059]/40" />
             </div>
@@ -224,8 +226,8 @@ export const CompanyDetailPage: React.FC = () => {
         )}
 
         {/* Highlights */}
-        <div className="mb-20">
-          <div className="flex items-center gap-3 mb-8">
+        <div className="mb-14">
+          <div className="flex items-center gap-3 mb-6">
             <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">HIGHLIGHTS</span>
             <span className="h-px w-12 bg-[#C5A059]/40" />
           </div>
@@ -241,7 +243,7 @@ export const CompanyDetailPage: React.FC = () => {
 
         {/* Contact */}
         <div className="border-t border-[#27272a] pt-12">
-          <div className="flex items-center gap-3 mb-8">
+          <div className="flex items-center gap-3 mb-6">
             <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">CONTACT</span>
             <span className="h-px w-12 bg-[#C5A059]/40" />
           </div>
@@ -268,7 +270,17 @@ export const CompanyDetailPage: React.FC = () => {
               <Phone className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
               <div>
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">Phone</p>
-                <a href="tel:+97517377777" className="text-sm text-[#D4D4D8] hover:text-[#C5A059] transition-colors">+975 17377777</a>
+                <div className="flex flex-col gap-1.5">
+                  {PHONE_NUMBERS.map((phone) => (
+                    <PhoneNumberLinks
+                      key={phone.telNumber}
+                      display={phone.display}
+                      telNumber={phone.telNumber}
+                      intlNumber={phone.intlNumber}
+                      className="text-sm text-[#D4D4D8]"
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -276,14 +288,14 @@ export const CompanyDetailPage: React.FC = () => {
       </div>
 
       {/* Footer */}
-      <footer className="relative bg-[#050507] text-[#A1A1AA] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <footer className="relative mt-12 bg-[#050507] text-[#A1A1AA] overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 sm:py-14">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <BrandMonogram />
             <div className="flex items-center gap-6">
               <Link to="/" className="text-xs text-[#A1A1AA] hover:text-[#C5A059] transition-colors">Home</Link>
               <span className="text-[#27272a]">|</span>
-              <span className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA]">&copy; {new Date().getFullYear()} <span className="whitespace-nowrap">Pema&apos;s High Quality Pvt Ltd</span></span>
+              <span className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA]">&copy; {new Date().getFullYear()} <BrandName as="span" sizeClassName="text-[10px] uppercase tracking-[0.15em]" className="text-[#A1A1AA]" /></span>
             </div>
           </div>
         </div>

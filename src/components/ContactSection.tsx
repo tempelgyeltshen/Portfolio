@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CHAIRMAN_INFO } from '../data/groupData';
 import { Mail, Phone, MapPin, Send, CheckCircle2, X } from 'lucide-react';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
+import { PHONE_NUMBERS, PhoneNumberLinks } from './PhoneNumberLinks';
 
 export const ContactModal: React.FC<{
   isOpen: boolean;
@@ -95,11 +96,11 @@ export const ContactModal: React.FC<{
 
 export const ContactSection: React.FC<{ onOpenContactModal: () => void }> = ({ onOpenContactModal }) => {
   return (
-    <section id="contact" className="relative bg-[#09090b] text-[#f4f4f5] py-28 sm:py-36 overflow-hidden border-t border-[#27272a]">
+    <section id="contact" className="relative bg-[#09090b] text-[#f4f4f5] py-20 sm:py-28 overflow-hidden border-t border-[#27272a]">
       <BhutaneseTextileBackground variant="dark" opacity={0.10} />
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center gap-3">
               <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">CONTACT</span>
@@ -110,7 +111,7 @@ export const ContactSection: React.FC<{ onOpenContactModal: () => void }> = ({ o
             </h2>
           </div>
 
-          <div className="lg:col-span-4 space-y-6">
+          <div className="lg:col-span-4 space-y-4">
             <div className="flex items-start gap-3">
               <Mail className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
               <div>
@@ -122,7 +123,17 @@ export const ContactSection: React.FC<{ onOpenContactModal: () => void }> = ({ o
               <Phone className="w-4 h-4 text-[#C5A059] mt-0.5 shrink-0" />
               <div>
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] mb-1">Phone</p>
-                <a href={`tel:${CHAIRMAN_INFO.phone}`} className="text-sm text-[#D4D4D8] hover:text-[#C5A059] transition-colors">{CHAIRMAN_INFO.phone}</a>
+                <div className="flex flex-col gap-1.5">
+                  {PHONE_NUMBERS.map((phone) => (
+                    <PhoneNumberLinks
+                      key={phone.telNumber}
+                      display={phone.display}
+                      telNumber={phone.telNumber}
+                      intlNumber={phone.intlNumber}
+                      className="text-sm text-[#D4D4D8]"
+                    />
+                  ))}
+                </div>
               </div>
             </div>
             <div className="flex items-start gap-3">

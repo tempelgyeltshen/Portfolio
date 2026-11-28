@@ -1,11 +1,11 @@
 import React from 'react';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
+import { BrandName } from './BrandName';
 
 const EXPERIENCE_ITEMS = [
   {
     year: 'Present',
     title: 'Chairman & President',
-    organization: "Pema's High Quality Pvt Ltd",
     location: 'Thimphu, Bhutan',
     description: 'Leading a diversified business group across tourism, transportation, traditional arts, enterprise services, food and hospitality, and entertainment.',
     highlights: ['8+ subsidiary companies across 6 industry sectors', 'Nationwide operations serving all 20 Dzongkhags'],
@@ -13,7 +13,6 @@ const EXPERIENCE_ITEMS = [
   {
     year: '2010s',
     title: 'Business Expansion',
-    organization: "Pema's High Quality Pvt Ltd",
     location: 'Thimphu, Bhutan',
     description: 'Established multiple subsidiary companies including High Quality Travelers, High Quality Car Rental, and High Quality Thangka Painting.',
     highlights: ['Built one of Bhutan\'s largest car rental fleets', 'Expanded tourism operations nationwide'],
@@ -21,7 +20,6 @@ const EXPERIENCE_ITEMS = [
   {
     year: '2000s',
     title: 'Foundation',
-    organization: "Pema's High Quality Pvt Ltd",
     location: 'Thimphu, Bhutan',
     description: 'Founded the company with a vision to create sustainable business opportunities in Bhutan.',
     highlights: ['Established core business infrastructure', 'Built foundational industry relationships'],
@@ -30,11 +28,11 @@ const EXPERIENCE_ITEMS = [
 
 export const ExperienceSection: React.FC = () => {
   return (
-    <section id="experience" className="relative bg-[#FAF9F6] text-[#18181B] py-28 sm:py-36 overflow-hidden">
+    <section id="experience" className="relative bg-[#FAF9F6] text-[#18181B] py-20 sm:py-28 overflow-hidden">
       <BhutaneseTextileBackground variant="light" opacity={0.08} />
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="mb-20 space-y-4">
+        <div className="mb-12 space-y-4">
           <div className="flex items-center gap-3">
             <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#6E5A34]">EXPERIENCE</span>
             <span className="h-px w-12 bg-[#8A7347]/40" />
@@ -46,7 +44,7 @@ export const ExperienceSection: React.FC = () => {
 
         <div className="space-y-0">
           {EXPERIENCE_ITEMS.map((item, idx) => (
-            <div key={idx} className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-10 border-t border-[#E4E4E7]">
+            <div key={idx} className="grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 sm:py-10 border-t border-[#E4E4E7]">
               <div className="lg:col-span-3">
                 <span className="font-serif-luxury text-2xl font-light text-[#8A7347]">{item.year}</span>
                 <p className="text-xs text-[#52525B] mt-1">{item.location}</p>
@@ -54,7 +52,7 @@ export const ExperienceSection: React.FC = () => {
 
               <div className="lg:col-span-5 space-y-2">
                 <h3 className="font-serif-luxury text-xl font-medium text-[#18181B]">{item.title}</h3>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#6E5A34] whitespace-nowrap">{item.organization}</p>
+                <BrandName as="p" sizeClassName="text-[11px] uppercase tracking-[0.16em]" onLight />
                 <p className="text-sm sm:text-base text-[#3F3F46] leading-relaxed mt-3">{item.description}</p>
               </div>
 

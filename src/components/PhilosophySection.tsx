@@ -32,13 +32,13 @@ const CEO_VISION = {
 
 export const PhilosophySection: React.FC = () => {
   return (
-    <section id="vision" className="relative bg-[#09090b] text-[#f4f4f5] py-28 sm:py-36 overflow-hidden">
+    <section id="vision" className="relative bg-[#09090b] text-[#f4f4f5] py-20 sm:py-28 overflow-hidden">
       <BhutaneseTextileBackground variant="dark" opacity={0.12} />
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
 
         {/* CEO's Saying */}
-        <div className="mb-20 text-center max-w-3xl mx-auto">
+        <div className="mb-12 text-center max-w-3xl mx-auto">
           <p className="font-serif-luxury text-2xl sm:text-3xl md:text-4xl text-[#E8D4A2] leading-relaxed font-light italic">
             &ldquo;{CEO_VISION.saying}&rdquo;
           </p>
@@ -50,7 +50,7 @@ export const PhilosophySection: React.FC = () => {
         </div>
 
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 mb-12">
           <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center gap-3">
               <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">VISION</span>
@@ -71,7 +71,7 @@ export const PhilosophySection: React.FC = () => {
         {/* Vision Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#27272a]">
           {CEO_VISION.pillars.map((pillar) => (
-            <div key={pillar.number} className="bg-[#09090b] p-10">
+            <div key={pillar.number} className="bg-[#09090b] p-6 sm:p-8">
               <span className="font-serif-luxury text-3xl font-light text-[#C5A059]">{pillar.number}</span>
               <h3 className="font-serif-luxury text-xl font-medium text-[#FAF9F6] mt-4 mb-4">{pillar.title}</h3>
               <p className="text-sm text-[#D4D4D8] leading-relaxed font-light">{pillar.description}</p>
@@ -80,14 +80,14 @@ export const PhilosophySection: React.FC = () => {
         </div>
 
         {/* Closing Statement */}
-        <div className="mt-20 pt-16 border-t border-[#27272a]">
+        <div className="mt-16 pt-12 border-t border-[#27272a]">
           <p className="font-serif-luxury text-xl sm:text-2xl text-[#D4D4D8] leading-relaxed font-light italic max-w-3xl">
             &ldquo;{CEO_VISION.closing}&rdquo;
           </p>
         </div>
 
         {/* Fleet Stats */}
-        <div className="mt-16 pt-16 border-t border-[#27272a]">
+        <div className="mt-12 pt-12 border-t border-[#27272a]">
           <p className="text-[11px] uppercase tracking-[0.3em] text-[#A1A1AA] mb-8">Current Operations</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[{ label: 'Premium SUVs', value: '17+' }, { label: 'Hi-Roof Buses', value: '7' }, { label: 'Companies', value: '8+' }, { label: 'Districts', value: '20' }].map((stat, idx) => (

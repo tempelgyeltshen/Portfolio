@@ -11,6 +11,7 @@ import { ContactSection, ContactModal } from './components/ContactSection';
 import { FooterSimple } from './components/FooterSimple';
 import { CompanyDetailPage } from './pages/CompanyDetailPage';
 import { BrandMonogram } from './components/BhutaneseMotifs';
+import { BrandMarquee } from './components/BrandMarquee';
 
 function HomePage() {
   const [contactModalOpen, setContactModalOpen] = useState(false);
@@ -56,6 +57,7 @@ function HomePage() {
             <div className={`transition-all duration-1200 ease-out ${revealLogo ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
               <BrandMonogram className="scale-150" />
             </div>
+            <BrandMarquee className="w-full max-w-3xl" />
             {/* Elegant gold line */}
             <div className={`w-24 h-px bg-[#C5A059] mx-auto mt-6 transition-all duration-1200 ease-out delay-200 ${revealLogo ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0 origin-center'}`}></div>
           </div>
@@ -93,4 +95,4 @@ export default function App() {
       </Routes>
     </div>
   );
-};
+}

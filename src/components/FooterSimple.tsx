@@ -2,6 +2,8 @@ import React from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { CHAIRMAN_INFO } from '../data/groupData';
 import { BrandMonogram, BhutaneseTextileBackground } from './BhutaneseMotifs';
+import { PHONE_NUMBERS, PhoneNumberLinks } from './PhoneNumberLinks';
+import { BrandName } from './BrandName';
 
 export const FooterSimple: React.FC = () => {
   const scrollTo = (id: string) => {
@@ -25,11 +27,11 @@ export const FooterSimple: React.FC = () => {
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
 
         {/* Main Footer Content */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8">
+        <div className="py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
 
           {/* Left: Brand */}
           <div className="md:col-span-4 space-y-6">
-            <BrandMonogram stacked />
+            <BrandMonogram />
             <p className="text-xs text-[#A1A1AA] leading-relaxed max-w-xs">
               A diversified Bhutanese business group across tourism, transportation, traditional arts, food, and entertainment.
             </p>
@@ -61,7 +63,17 @@ export const FooterSimple: React.FC = () => {
               </div>
               <div className="flex items-start gap-2.5">
                 <Phone className="w-3.5 h-3.5 text-[#C5A059] mt-0.5 shrink-0" />
-                <a href={`tel:${CHAIRMAN_INFO.phone}`} className="text-xs sm:text-[13px] text-[#A1A1AA] hover:text-[#C5A059] transition-colors">{CHAIRMAN_INFO.phone}</a>
+                <div className="flex flex-col gap-1.5">
+                  {PHONE_NUMBERS.map((phone) => (
+                    <PhoneNumberLinks
+                      key={phone.telNumber}
+                      display={phone.display}
+                      telNumber={phone.telNumber}
+                      intlNumber={phone.intlNumber}
+                      className="text-xs sm:text-[13px] text-[#A1A1AA]"
+                    />
+                  ))}
+                </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-3.5 h-3.5 text-[#C5A059] mt-0.5 shrink-0" />
@@ -75,7 +87,7 @@ export const FooterSimple: React.FC = () => {
         {/* Bottom Bar */}
         <div className="py-6 border-t border-[#27272a]/60 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
-            &copy; {new Date().getFullYear()} <span className="whitespace-nowrap">Pema&apos;s High Quality Pvt Ltd.</span> All rights reserved.
+            &copy; {new Date().getFullYear()} <BrandName as="span" sizeClassName="text-[10px] uppercase tracking-[0.15em]" className="text-[#A1A1AA]" />. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <span className="text-[10px] uppercase tracking-[0.15em] text-[#A1A1AA]">Thimphu, Bhutan</span>

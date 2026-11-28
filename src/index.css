@@ -3,7 +3,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 96px;
   }
 
   :root {
@@ -22,12 +22,12 @@
   font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
-.font-display-luxury {
-  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-}
-
 .font-sans-luxury {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-bodoni {
+  font-family: 'Bodoni Moda', 'Didot', 'Bodoni MT', Georgia, serif;
 }
 
 @keyframes fadeIn {

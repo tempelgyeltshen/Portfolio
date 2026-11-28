@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrandMarquee } from './BrandMarquee';
 
 export const BhutaneseTextileBackground: React.FC<{
   variant?: 'dark' | 'light';
@@ -41,21 +42,15 @@ export const BhutaneseTextileBackground: React.FC<{
   );
 };
 
-export const BrandMonogram: React.FC<{ className?: string; stacked?: boolean }> = ({
-  className = '',
-  stacked = false,
-}) => (
+export const BrandMonogram: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
     className={`flex flex-col items-center justify-center gap-1.5 text-center ${className}`}
   >
     <img
       src="/assets/Logo.png?v=2"
       alt=""
-      className={`${stacked ? 'h-14 sm:h-16' : 'h-14 sm:h-16'} w-auto shrink-0 object-contain transition-transform duration-300`}
+      className="h-16 sm:h-20 w-auto shrink-0 object-contain transition-transform duration-300"
     />
-    <span className="whitespace-nowrap text-center font-display-luxury text-[13px] font-semibold tracking-[0.06em] text-[#E8D4A2] sm:text-[14px] lg:text-[15px] xl:text-[16px]">
-      <span className="font-normal lowercase tracking-[0.08em] text-[#D4D4D8]">pema&apos;s </span>
-      High Quality Pvt Ltd
-    </span>
+    <BrandMarquee className="w-full" />
   </div>
 );

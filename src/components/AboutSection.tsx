@@ -1,17 +1,18 @@
 import React from 'react';
 import { CHAIRMAN_INFO } from '../data/groupData';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
+import { BrandName } from './BrandName';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="relative bg-[#FAF9F6] text-[#18181B] py-28 sm:py-36 overflow-hidden">
+    <section id="about" className="relative bg-[#FAF9F6] text-[#18181B] py-20 sm:py-28 overflow-hidden">
       <BhutaneseTextileBackground variant="light" opacity={0.10} />
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
 
           {/* Left: Header */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center gap-3">
               <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#6E5A34]">ABOUT</span>
               <span className="h-px w-12 bg-[#8A7347]/40" />
@@ -30,7 +31,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           {/* Right: Story */}
-          <div className="lg:col-span-7 space-y-8 lg:pt-4">
+          <div className="lg:col-span-7 space-y-6 lg:pt-4">
             <p className="text-lg sm:text-xl text-[#3F3F46] leading-relaxed font-light">
               {CHAIRMAN_INFO.fullMessage[0]}
             </p>
@@ -45,14 +46,14 @@ export const AboutSection: React.FC = () => {
 
             <div className="pt-8">
               <p className="text-sm font-medium text-[#18181B]">{CHAIRMAN_INFO.name}</p>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mt-1">{CHAIRMAN_INFO.title} &bull; <span className="whitespace-nowrap">{CHAIRMAN_INFO.company}</span></p>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mt-1">{CHAIRMAN_INFO.title} &bull; <BrandName sizeClassName="text-[11px] uppercase tracking-[0.2em]" onLight /></p>
             </div>
           </div>
 
         </div>
 
         {/* Milestones */}
-        <div className="mt-24 pt-12 border-t border-[#E4E4E7] grid grid-cols-1 sm:grid-cols-2 gap-12">
+        <div className="mt-16 pt-10 border-t border-[#E4E4E7] grid grid-cols-1 sm:grid-cols-2 gap-10 lg:gap-12">
           <div>
             <span className="font-serif-luxury text-4xl sm:text-5xl font-light text-[#8A7347]">20+</span>
             <p className="text-[11px] uppercase tracking-[0.2em] text-[#52525B] mt-3">Years in business</p>
@@ -64,7 +65,7 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Values Row */}
-        <div className="mt-24 pt-16 border-t border-[#E4E4E7] grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="mt-16 pt-12 border-t border-[#E4E4E7] grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
           <div>
             <span className="font-serif-luxury text-3xl font-light text-[#8A7347]">01</span>
             <h3 className="font-serif-luxury text-xl font-medium text-[#18181B] mt-4 mb-3">National Self-Reliance</h3>

@@ -3,6 +3,7 @@ import { GROUP_COMPANIES } from '../data/groupData';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { BhutaneseTextileBackground } from './BhutaneseMotifs';
+import { BrandName } from './BrandName';
 
 const COMPANY_ROLES: Record<string, string> = {
   'thangka': 'Founder & Patron',
@@ -16,17 +17,17 @@ const COMPANY_ROLES: Record<string, string> = {
 
 export const VenturesSection: React.FC = () => {
   return (
-    <section id="ventures" className="relative bg-[#09090b] text-[#f4f4f5] py-28 sm:py-36 overflow-hidden">
+    <section id="ventures" className="relative bg-[#09090b] text-[#f4f4f5] py-20 sm:py-28 overflow-hidden">
       <BhutaneseTextileBackground variant="dark" opacity={0.12} />
 
       <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="mb-20 space-y-4">
+        <div className="mb-12 space-y-4">
           <div className="flex items-center gap-3">
             <span className="text-[11px] uppercase tracking-[0.3em] font-medium text-[#C5A059]">VENTURES</span>
             <span className="h-px w-12 bg-[#C5A059]/40" />
           </div>
           <h2 className="font-serif-luxury text-4xl sm:text-5xl font-normal tracking-tight text-[#FAF9F6] leading-[1.1]">
-            High Quality Pvt Ltd
+            <BrandName sizeClassName="text-[0.72em]" className="text-[#FAF9F6]" />
           </h2>
           <p className="text-sm sm:text-base text-[#A1A1AA] max-w-lg">8+ companies across 6 industries, serving all 20 districts of Bhutan.</p>
         </div>
@@ -36,7 +37,7 @@ export const VenturesSection: React.FC = () => {
             <Link
               key={company.id}
               to={`/company/${company.id}`}
-              className="group bg-[#09090b] p-8 flex flex-col justify-between min-h-[320px] hover:bg-[#121214] transition-colors duration-500"
+              className="group bg-[#09090b] p-6 sm:p-8 flex flex-col justify-between min-h-[320px] hover:bg-[#121214] transition-colors duration-500"
             >
               <div>
                 <p className="text-[11px] uppercase tracking-[0.25em] text-[#A1A1AA] mb-6">{company.number}</p>
