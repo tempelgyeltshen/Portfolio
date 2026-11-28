@@ -7,3 +7,6 @@ coverage/
 .env*
 !.env.example
 image-originals-backup/
+
+/public/assets/brochure/BLHT Brochure updated.pdf
+/public/assets/brochure/thangka brochure 2026.pdf
