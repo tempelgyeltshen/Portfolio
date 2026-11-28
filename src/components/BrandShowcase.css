@@ -203,8 +203,8 @@
 }
 
 .hq-brand-logo-large {
-  padding: 4px;
-  transform: scale(1.3);
+  padding: 2px;
+  transform: scale(2.0);
 }
 
 .hq-brand-item:hover .hq-brand-logo {
@@ -214,7 +214,7 @@
 
 .hq-brand-item:hover .hq-brand-logo-large {
   opacity: 1;
-  transform: scale(1.35);
+  transform: scale(2.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
