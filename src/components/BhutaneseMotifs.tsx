@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrandMarquee } from './BrandMarquee';
+import { BrandName } from './BrandName';
 
 export const BhutaneseTextileBackground: React.FC<{
   variant?: 'dark' | 'light';
@@ -51,6 +51,6 @@ export const BrandMonogram: React.FC<{ className?: string }> = ({ className = ''
       alt=""
       className="h-16 sm:h-20 w-auto shrink-0 object-contain transition-transform duration-300"
     />
-    <BrandMarquee className="w-full" />
+    <BrandName sizeClassName="text-[13px] sm:text-[14px] lg:text-[15px] xl:text-[16px]" />
   </div>
 );
